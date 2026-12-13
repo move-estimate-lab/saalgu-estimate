@@ -6,6 +6,8 @@ function reviewFields(host: ParentNode) {
   const card = host.querySelector('.review-sheet:not([data-readonly])');
   if (!card) return;
   const fields = new Map<string, HTMLElement>();
+  const count = card.querySelector<HTMLElement>('#reviewQuestions [data-check-count]');
+  if (count) fields.set('checks', count);
   const price = card.querySelector<HTMLElement>('#reviewPrice.quote-amount');
   if (price) fields.set('amount', price);
   for (const option of card.querySelectorAll<HTMLElement>('.review-rates .rate-choice')) {
@@ -18,6 +20,10 @@ function reviewFields(host: ParentNode) {
     if (key) fields.set(key, row);
   }
   return fields;
+}
+
+function cardPending(host: ParentNode) {
+  return host.querySelector('.review-pricing[aria-busy=true], .review-pricing [data-retry-quote]');
 }
 
 function displayedAnswer(node: HTMLElement) {
@@ -33,7 +39,9 @@ export function rememberReviewFields(host: ParentNode) {
     if (!current) return;
     for (const [key, node] of current) {
       if (!before.has(key) || before.get(key) === displayedAnswer(node)) continue;
-      highlightUpdate(node, key === 'amount' || key.startsWith('rate/') ? 'value' : 'row');
+      const price = key === 'amount' || key.startsWith('rate/');
+      if (price && cardPending(host)) continue;
+      highlightUpdate(node, price || key === 'checks' ? 'value' : 'row');
     }
   };
 }

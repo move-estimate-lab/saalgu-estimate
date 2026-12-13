@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { transportQuestion } from '../src/features/address/services/transport-question';
 import { prepareIntake } from '../src/features/consultation/adapter/intake';
 import type { EstimateForm } from '../src/entities/estimate/model/form';
+import { reviewThread, questionView } from '../src/features/conversation/adapter/question-view';
 import { caseEstimateCard } from '../src/features/staff/adapter/active-record';
 import { stopAnswers } from '../src/entities/address/services/answers';
 import { reviewStops } from '../src/entities/estimate/adapter/stops';
@@ -153,3 +154,37 @@ it.each(['11~20평', truck])(
     }
   },
 );
+
+it.each(['11~20평', truck])('확인한 건물 규정은 %s 상담에서 운반 방법과 구분하고 다른 곳은 그대로 둔다', (size) => {
+  const data = {
+    ...trip, size, way0: '상담 후 결정',
+    inventory: [{ name: '책상', description: '일반책상(120cm)', count: 2 }],
+  };
+  const before = preparationOverview(data);
+  const initial = structuredClone(data);
+  const next = questionView(data, { id: 'note0', van: size === truck });
+  expect(next?.recent?.help?.title).toContain('엘리베이터');
+  const hints = () => reviewThread(data).filter(t => t.id.startsWith('carry') && t.help).map(t => t.id);
+  expect(hints()).toEqual(['carry0']);
+  expect(before.next.target).toBe('transport0');
+  expect(before.next.cue).toContain('관리실');
+  expect(stopAnswers.transport(data, 0, { restriction: 'restricted' })).toBe(true);
+  const revised = preparationOverview(data);
+  expect(revised.count).toBe(before.count - 1);
+  expect(revised.tasks.map(t => t.target)).toEqual(before.tasks.slice(1).map(t => t.target));
+  expect(revised.next.target).toBe('transport1');
+  expect(hints()).toEqual(['carry1']);
+  expect(revised.decision).toContain('출발지');
+  expect(revised.contact).toContain('출발지 운반 방법');
+  for (const call of [false, true]) {
+    const { payload } = prepareIntake(data, { call, pictures: [], attach: false, time: '2030-01-01T12:00:00Z' });
+    expect(payload).toMatchObject({
+      a1: initial.a1, f1: initial.f1, way1: initial.way1, inventory: initial.inventory,
+      way0: '상담 후 결정', lift0: '있어요', use0: '불가능해요',
+    });
+    const questions = followUpChecklist(payload, []).groups.flatMap(g => g.items);
+    expect(questions).toContain('출발지 운반 방법');
+    expect(questions).not.toContain('출발지 건물 운반 규정');
+    expect(preparationOverview(payload).tasks.map(t => t.target)).toEqual(revised.tasks.map(t => t.target));
+  }
+});

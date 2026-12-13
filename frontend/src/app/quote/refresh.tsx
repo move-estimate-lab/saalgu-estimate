@@ -3,6 +3,8 @@ import { currentChatTurn } from '../navigation/current-conversation';
 import { routeInQuestion } from '../../features/conversation/adapter/question-view';
 import { progressSummary } from '../../features/quote/adapter/progress-summary';
 import { ProgressSummaryCard } from '../../features/quote/ui/ProgressSummaryCard';
+import { pageHistory } from '../../features/navigation/model/history-state';
+import { reviewPreview } from './review-preview';
 import { staffSession } from '../staff-session';
 import { stage } from '../../features/navigation/model/stages';
 import { currentDockView } from './dock-view';
@@ -34,6 +36,14 @@ function refreshQuote() {
       : null;
   const preview = quote ? quotePreviews.status('page') : 'ready';
   const status = preview === 'failed' && location.protocol === 'file:' ? 'offline' : preview;
+  const display = quote && pricing && questionFlow.step === stage.review
+    ? reviewPreview({
+        page: questionFlow.sheet ? pageHistory.parentPageId : pageHistory.id,
+        estimate: d,
+        quote,
+        status,
+      })
+    : quote;
   const summary = document.querySelector<HTMLElement>('#estimateSummary');
   if (summary) {
     const model = progressSummary(d, quote, {
@@ -44,7 +54,7 @@ function refreshQuote() {
   }
   const mount = document.querySelector<HTMLElement>('#estimateDock');
   if (mount) {
-    const view = currentDockView(quote);
+    const view = currentDockView(display);
     const history = document.querySelector('#chat-past') ? <ConversationJump /> : null;
     renderContent(
       mount,
@@ -61,10 +71,10 @@ function refreshQuote() {
       ),
     );
   }
-  updatePriceNotice(quote);
+  updatePriceNotice(status === 'failed' || status === 'offline' ? null : display);
   reviewAction();
   if (pricing && quote && questionFlow.step === stage.review) {
-    replaceContent(pricing, reviewQuote(d, quote, { status }));
+    replaceContent(pricing, reviewQuote(d, display, { status }));
   }
   refreshRoutePreview(d);
   scheduleStepHint();

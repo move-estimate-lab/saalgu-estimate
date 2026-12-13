@@ -50,7 +50,7 @@ export function ServiceOptions({ estimate, surface, editing }: Props) {
   const compare = (
     <QuestionActions
       label="이사 방식 선택 도움"
-      className={surface === 'editor' ? 'scope-links sg:my-3' : surface === 'chat' ? 'scope-links sg:mt-3' : 'scope-links'}
+      className={surface === 'editor' ? 'scope-links sg:my-3' : surface === 'chat' ? 'scope-links sg:mt-3 sg:[@media(max-height:510px)]:mt-2' : 'scope-links'}
     >
       {tools}
     </QuestionActions>

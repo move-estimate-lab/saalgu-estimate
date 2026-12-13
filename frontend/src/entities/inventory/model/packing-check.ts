@@ -43,12 +43,18 @@ export function largeItemQuestion(estimate: EstimateForm) {
   return missing.length ? missing.join('·') + '도 옮기세요?' : '추가로 옮길 큰 짐이 있나요?';
 }
 
-// On a short list the matching tiles are still in view. Remind once in-place,
-// never pre-select an answer or start the household checklist for a van.
-export function singleItemPrompt(inventory: EstimateForm['inventory']) {
-  if (inventory?.length !== 1) return '';
-  const missing = missingLargeItems({ inventory }).slice(0, 2);
-  return missing.join('·') + '도 옮기세요?';
+// The packing journey already asks once after a short list. For other
+// household lists use the existing footer, with no extra question to dismiss.
+export function inventoryRecall(estimate: EstimateForm) {
+  if (!asksHouseholdInventory(estimate) || estimate.largeItemStatus ||
+      !estimate.inventory?.length || needsLargeItemReminder(estimate)) return '';
+  const missing = missingLargeItems(estimate);
+  if (!missing.length) return '';
+  const priority = estimate.inventory.length > 1 || missing.includes('건조기')
+    ? ['건조기', '에어컨'].filter(item => missing.includes(item))
+    : [];
+  const examples = [...new Set([...priority, ...missing])];
+  return examples.slice(0, 2).join('·') + '도 옮기세요?';
 }
 
 export function looseAnswerValue(estimate: EstimateForm) {

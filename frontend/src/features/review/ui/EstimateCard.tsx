@@ -21,6 +21,7 @@ import { offerCargoOnReview } from '../../../entities/inventory/model/packing-ch
 import { CargoRows } from '../../../entities/inventory/ui/CargoRows';
 import { inventoryPreview } from '../adapter/inventory-preview';
 import { LiveRegion } from '../../../shared/ui/LiveRegion';
+import { preparationOverview, type Preparation } from '../../consultation/preparation';
 import { questionSummary } from '../../consultation/ui/FollowUpQuestions';
 
 type CardModel = {
@@ -50,7 +51,7 @@ function EstimateCard({
   return (
     <Context.Provider value={{ ...estimate, document }}>
       <section
-        className={cardSurface + ' review-sheet estimate-card sg:group/card sg:@container/estimate sg:mx-0 sg:my-3 sg:[@media(max-height:540px)]:data-[layout=compact]:mt-1.5 sg:[@media(max-height:540px)]:data-[layout=compact]:pt-2 sg:text-ink sg:[--estimate-label:5.75rem] sg:[--key-color:var(--accent-label)] sg:[--key-offset:0px] sg:shadow-[0_1px_3px_var(--line)] sg:data-[layout=wide]:m-0 sg:data-[layout=wide]:rounded-none sg:data-[layout=wide]:bg-transparent sg:data-[layout=wide]:p-0 sg:data-[layout=wide]:shadow-none'}
+        className={cardSurface + ' review-sheet estimate-card sg:group/card sg:@container/estimate sg:mx-0 sg:my-3 sg:[@media(max-height:610px)]:data-[layout=compact]:mt-1.5 sg:[@media(max-height:610px)]:data-[layout=compact]:pt-2 sg:text-ink sg:[--estimate-label:5.75rem] sg:[--key-color:var(--accent-label)] sg:[--key-offset:0px] sg:shadow-[0_1px_3px_var(--line)] sg:data-[layout=wide]:m-0 sg:data-[layout=wide]:rounded-none sg:data-[layout=wide]:bg-transparent sg:data-[layout=wide]:p-0 sg:data-[layout=wide]:shadow-none'}
         data-layout={layout}
         data-readonly={estimate.readOnly || undefined}
       >
@@ -239,11 +240,28 @@ function Inventory({ children }: { children?: ReactNode }) {
   const { data, readOnly, document } = useCard();
   if (children) return <>{children}</>;
   const { single, total, items, remaining, remainingCount, packing, memo } = inventoryPreview(document);
+  const packingNotes = packing.length > 0 && (
+    <span className="sg:grid sg:gap-1 sg:text-note sg:text-muted sg:font-normal sg:break-keep sg:[overflow-wrap:anywhere]">
+      {packing.map(line => <span key={line}>{line}</span>)}
+    </span>
+  );
   if (single) {
-    return (
+    const entry = (
       <Row tool="inventory" icon="cargo" label="짐 목록">
         <CargoRows items={items} />
       </Row>
+    );
+    if (!packingNotes) return entry;
+    // Keep the edit button anchored to the item. Its touch area also
+    // covers the packing notes, even when they wrap on a short screen.
+    return (
+      <section
+        data-review-inventory=""
+        className="sg:relative sg:mb-1 sg:min-w-0 sg:border-b sg:border-divider sg:pb-2 sg:[&>button]:before:absolute sg:[&>button]:before:inset-0 sg:[&>button>span]:relative"
+      >
+        {entry}
+        <span className="sg:block sg:ps-5">{packingNotes}</span>
+      </section>
     );
   }
   if (!items.length && !packing.length && !memo) {
@@ -261,11 +279,7 @@ function Inventory({ children }: { children?: ReactNode }) {
         </span>
         <span className="sg:col-span-full sg:row-start-2 sg:grid sg:min-w-0 sg:gap-2.5 sg:empty:hidden">
           {items.length > 0 && <CargoRows items={items} />}
-          {packing.length > 0 && (
-            <span className="sg:grid sg:gap-1 sg:text-note sg:text-muted sg:font-normal sg:break-keep sg:[overflow-wrap:anywhere]">
-              {packing.map(line => <span key={line}>{line}</span>)}
-            </span>
-          )}
+          {packingNotes}
         </span>
       </EstimateRow>
       {remaining.length > 0 && (
@@ -289,12 +303,12 @@ function Inventory({ children }: { children?: ReactNode }) {
     </section>
   );
 }
-function Questions() {
+function Questions({ preparation }: { preparation?: Preparation }) {
   const { data, readOnly } = useCard();
   return (
     <LiveRegion>
       <div id={readOnly ? undefined : 'reviewQuestions'} aria-live="polite">
-        {questionSummary(data, { readOnly })}
+        {questionSummary(preparation ?? preparationOverview(data), { readOnly })}
       </div>
     </LiveRegion>
   );

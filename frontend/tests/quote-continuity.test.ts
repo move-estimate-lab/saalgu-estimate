@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
+import { reviewPreview } from '../src/app/quote/review-preview';
 import { itemCatalog, priceEstimate, truck } from '@move-estimate-lab/quote-domain';
 import { handlingBasis, inventoryBasis } from '../src/entities/inventory/model/summary';
 import { cargoItems } from '../src/entities/inventory/model/document';
 import { itemWorkOptions } from '../src/entities/inventory/adapter/work-options';
+import { inventoryRecall, largeItemQuestion } from '../src/entities/inventory/model/packing-check';
 import { questionView, reviewThread } from '../src/features/conversation/adapter/question-view';
 import { comparisonTerms } from '../src/features/review/services/assumptions';
 import { estimateDocument } from '../src/entities/estimate/adapter/estimate-document';
@@ -71,4 +73,39 @@ it('같은 품목의 다른 규격은 수량을 합산하고 취급비에 포함
   expect(inventoryBasis(data)).toBe('책상 3개 외 1종');
   expect(handlingBasis(data)).toBe('책상 3개 취급');
   expect(cargoItems(data)[2].notes).toContain('별도 견적');
+});
+
+it('용달에는 집 전체 짐 질문을 붙이지 않고 포장 목록에서는 빠진 연관 품목만 떠올리게 한다', () => {
+  const desk = { name: '책상', count: 1 };
+  const short = { size: '11~20평', type: '포장이사', inventory: [desk] };
+  expect(inventoryRecall({ ...short, size: truck, type: '단순 운송' })).toBe('');
+  expect(inventoryRecall(short)).toBe('');
+  expect(largeItemQuestion(short)).toMatch(/세탁기.*에어컨/);
+  const items = [desk, { name: '침대', count: 1 }, { name: '세탁기', count: 1 }];
+  const long = { ...short, inventory: items };
+  expect(inventoryRecall(long)).toMatch(/건조기.*에어컨/);
+  expect(inventoryRecall(long)).not.toMatch(/세탁기|침대/);
+  expect(inventoryRecall({ ...long, largeItemStatus: '목록이 전부예요' })).toBe('');
+  expect(inventoryRecall({ ...long, largeItemStatus: '나중에 확인' })).toBe('');
+  expect(inventoryRecall({ ...long, inventory: [...items, { name: '에어컨', count: 1 }] })).not.toMatch(/에어컨/);
+  expect(inventoryRecall({ ...long, inventory: [desk, items[1], { ...items[2], description: '워시타워' }] }))
+    .not.toMatch(/건조기/);
+});
+
+it('계산 중에는 같은 견적과 서비스의 이전 금액만 유지하고 실패나 고정가에는 쓰지 않는다', () => {
+  const estimate = { size: '11~20평', type: '포장이사' };
+  const updated = { ...estimate, size: '21~45평' };
+  const quote = priceEstimate(estimate);
+  const next = priceEstimate(updated);
+  const previous = { page: 'current', estimate, status: 'ready' as const, quote };
+  const pending = { page: 'current', estimate: updated, status: 'pending' as const, quote: next };
+  reviewPreview(previous);
+  expect(reviewPreview(pending)).toBe(quote);
+  expect(reviewPreview({ ...pending, page: 'different' })).toBe(next);
+  const other = { ...updated, type: '반포장이사' };
+  const different = priceEstimate(other);
+  expect(reviewPreview({ ...pending, estimate: other, quote: different })).toBe(different);
+  expect(reviewPreview({ ...pending, status: 'failed' })).toBe(next);
+  reviewPreview({ ...previous, quote: { ...quote, fixedAmount: 1100000 } });
+  expect(reviewPreview(pending)).toBe(next);
 });

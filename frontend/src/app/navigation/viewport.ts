@@ -142,7 +142,9 @@ function observeNavigation() {
     if (dialog || !el.matches('#app main :is(input,textarea,button,summary,select):not([data-chat-history]):focus-visible')) return;
     // WebKit restores focus on close even after a tap. Only move the page
     // for a genuinely obscured action, never to add breathing room to it.
-    if (isChatArriving(el) || (el.matches('button,summary') && fullyInView(el))) return;
+    // WebKit can round a restored button and a fixed footer to opposite
+    // sides of the same pixel. Do not scroll a full gutter for that sliver.
+    if (isChatArriving(el) || (el.matches('button,summary') && fullyInView(el, { tolerance: 0.5 }))) return;
     revealInput(el);
   });
   // Remember the actual trigger even on touch browsers that don't focus buttons on tap.

@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { EstimateForm } from '../../../entities/estimate/model/form';
+import { ChoiceInput } from '../../../shared/ui/ChoiceInput';
 import { OptionButton } from '../../../shared/ui/OptionButton';
 import { rideAnswer, rideChoices, type RideChoice } from '../../../entities/plan/model/van-trip';
 
@@ -14,30 +15,22 @@ export function RideReply(props: Props) {
   if (props.mode === 'field' || props.mode === 'schedule') {
     const { onSelect } = props;
     return (
-      <fieldset
-        className={
-          'sg:m-0 sg:grid sg:min-w-0 sg:gap-1 sg:border-0 sg:p-0 sg:text-center sg:break-keep ' +
-          (props.mode === 'schedule' ? 'sg:grid-cols-[1fr_1.4fr_1fr]' : 'sg:grid-cols-3')
-        }
-      >
-        <legend className={props.mode === 'schedule' ? 'sg:sr-only' : 'sg:mb-1 sg:text-note'}>트럭 동승</legend>
+      <fieldset className="sg:m-0 sg:grid sg:min-w-0 sg:grid-cols-3 sg:gap-2 sg:border-0 sg:p-0 sg:@max-[20rem]/schedule:gap-1.5">
+        <legend className={props.mode === 'schedule' ? 'sg:sr-only' : 'sg:mb-1.5 sg:text-note sg:font-label'}>트럭 동승</legend>
         {rideChoices.map((option) => (
-          <label
+          <ChoiceInput
             key={option.value}
-            className="sg:relative sg:flex sg:min-h-touch sg:cursor-pointer sg:items-center sg:justify-center sg:rounded-control sg:border sg:border-divider sg:bg-surface sg:text-note sg:font-action sg:has-checked:border-focus sg:has-checked:bg-peach sg:has-checked:text-accent sg:focus-within:outline-2 sg:focus-within:outline-focus"
+            variant="compact"
+            type="radio"
+            name={name}
+            aria-label={'트럭 ' + option.label}
+            data-field={onSelect ? undefined : 'rideRequested'}
+            defaultChecked={option.value === selected}
+            value={option.value}
+            onChange={onSelect && (() => onSelect(option.value))}
           >
-            <input
-              type="radio"
-              name={name}
-              className="sg:absolute sg:inset-0 sg:m-0 sg:h-full sg:w-full sg:cursor-pointer sg:opacity-0"
-              aria-label={'트럭 ' + option.label}
-              data-field={onSelect ? undefined : 'rideRequested'}
-              defaultChecked={option.value === selected}
-              value={option.value}
-              onChange={onSelect && (() => onSelect(option.value))}
-            />
-            {props.mode === 'schedule' ? option.summary : option.short}
-          </label>
+            {option.short}
+          </ChoiceInput>
         ))}
       </fieldset>
     );

@@ -5,6 +5,7 @@ const args = process.argv.slice(2);
 const hybrid = [
   'hybrid-entry',
   'review-continuity',
+  'review-recalculation',
   'review-resume',
   'short-screen',
   'keyboard-conversation',

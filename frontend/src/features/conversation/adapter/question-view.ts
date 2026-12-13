@@ -8,14 +8,17 @@ import type { Turn } from '../model/turn';
 
 // The scope card includes a kitchen default. It is a condition of the
 // chosen service, not a second question the customer already answered.
-function answeredExchanges(turns: Turn[]): Turn[] {
+function answeredExchanges(estimate: EstimateForm, turns: Turn[]): Turn[] {
   const result: Turn[] = [];
   for (const turn of turns) {
     if (!turn.answer) continue;
     const previous = result.at(-1);
     if (turn.id === 'kitchen' && turn.edit && previous?.id === 'scope') {
       result[result.length - 1] = { ...previous, included: { label: turn.answer, edit: turn.edit } };
-    } else result.push(turn);
+    } else {
+      const help = replyHelp(estimate, turn.id);
+      result.push(help ? { ...turn, help } : turn);
+    }
   }
   return result;
 }
@@ -53,6 +56,7 @@ export function questionView(
   if (index < 0) return;
   const route = routeInQuestion(position) ? routeReplies(estimate, turns) : undefined;
   const previous = answeredExchanges(
+    estimate,
     turns.slice(0, index).filter((turn) => !(route && /^(address|unit)[01]$/.test(turn.id))),
   );
   const recent = route ? undefined : previous.pop();
@@ -67,7 +71,7 @@ export function questionView(
         ? { ...turns[index], question: largeItemQuestion(estimate) }
         : turns[index],
     route,
-    recent: recent && { ...recent, help: replyHelp(estimate, recent.id) },
+    recent,
     earlier: previous,
   };
 }
@@ -76,5 +80,5 @@ export type QuestionView = NonNullable<ReturnType<typeof questionView>>;
 
 // Only committed answers from the current route belong in its scrollback.
 export function reviewThread(estimate: EstimateForm) {
-  return answeredExchanges(estimateThread(estimate, estimate.size === truck));
+  return answeredExchanges(estimate, estimateThread(estimate, estimate.size === truck));
 }

@@ -29,7 +29,7 @@ function buildingRevisit(van) {
         await a.icon('floor' + i, '층수 보내기');
         await a.hit('unsure' + i, /^상담 후 결정/);
         const reply = await a.record('cue' + i);
-        const hints = reply.controls.filter((c) => /관리사무소에 물어볼 내용/.test(c.text));
+        const hints = reply.controls.filter((c) => /관리실.*엘리베이터.*문의/.test(c.text));
         assert.equal(hints.length, i ? 0 : 1);
         await a.shot(i ? 'second-stop' : 'first-stop');
         await a.hit('skip' + i, /^전할 말 없어요/);
@@ -70,6 +70,19 @@ function buildingRevisit(van) {
         ],
         absent: [['근거 없는 장비', /사다리차|스카이차/]],
       });
+      // The unresolved decision is visible in both ways of asking for
+      // advice. Do not enter contact details or submit either form.
+      await a.hit('callback', /나중에 전화받기/);
+      const call = await a.record('call-context');
+      assert.match(call.text, /이사 정보 확인.*출발지 운반 방법/);
+      assert.match(call.text, /필수 항목에 동의해요/);
+      await a.shot('callback');
+      await a.back();
+      await a.hit('consult', /이 조건으로 상담받기|^상담받기$/);
+      const contact = await a.record('contact-context');
+      assert.match(contact.text, /이사 정보 확인.*출발지 운반 방법/);
+      assert.match(contact.text, /필수 항목에 동의해요/);
+      await a.shot('contact');
     },
     checkVersions([revised, original, ...more]) {
       assert(!more.length);

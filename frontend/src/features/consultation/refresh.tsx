@@ -1,5 +1,6 @@
 import { d } from '../estimate/model/draft';
 import { questionFlow } from '../navigation/model/question-flow';
+import { preparationOverview } from './preparation';
 import { questionSummary } from './ui/FollowUpQuestions';
 import { renderContent } from '../../shared/ui/root';
 import { meetingLabel, reviewTripNotes } from '../../entities/estimate/model/summary';
@@ -9,7 +10,7 @@ function refreshPreview() {
     if (pickup) pickup.textContent = reviewTripNotes(d, { editable: true });
     const box = document.querySelector('#reviewQuestions');
     if (box) {
-      const summary = questionSummary(d);
+      const summary = questionSummary(preparationOverview(d));
       {
         const expanded = box.querySelector('details')?.open;
         renderContent(box, summary);

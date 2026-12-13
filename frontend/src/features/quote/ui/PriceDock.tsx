@@ -6,13 +6,14 @@ import type { InventoryTarget } from '../../../entities/inventory/model/types';
 import type { Preview } from '../../../entities/quote/contracts/preview';
 import { LiveRegion } from '../../../shared/ui/LiveRegion';
 import { pickupError } from '../../../entities/schedule/services/storage';
-import { compactPriceSummary, dockAccessibleName, type CompactQuote } from '../services/compact-price';
+import { compactPriceSummary, comparisonAmounts, dockAccessibleName, type CompactQuote } from '../services/compact-price';
+import { CompactRates } from './CompactRates';
 import { CompactPrice } from './CompactPrice';
 import { PreviewRecovery, type PreviewState } from './preview-status';
 
 export type PriceDockView =
   | { kind: 'address' | 'packing' | 'helper'; data: EstimateForm & InventoryTarget; quote: Preview | null }
-  | (CompactQuote & { kind: 'schedule' | 'inventory' | 'estimate' });
+  | (CompactQuote & { kind: 'schedule' | 'inventory' | 'estimate'; compareRates?: boolean });
 
 type DockLabel = { title: string; contents: ReactNode; details?: string[] };
 
@@ -33,6 +34,14 @@ function label(view: PriceDockView, pending: boolean): DockLabel {
           details: ['수정 후 비용 계산'],
           contents: <b>보관 날짜 확인 ›</b>,
         };
+      if (view.quote.rangeOnly && view.compareRates) {
+        const rates = comparisonAmounts(view.quote.options);
+        return {
+          title: '방식별 예상 비용 보기',
+          details: rates.map((rate) => rate.description),
+          contents: <CompactRates rates={rates} pending={pending} />,
+        };
+      }
       if (view.quote.rangeOnly)
         return {
           title: '방식별 예상 비용 보기',
@@ -105,7 +114,7 @@ export function PriceDock({ view, children, readOnly = false, status, unavailabl
           <Button
             type="button"
             variant="text"
-            className="dock-open sg:px-0! sg:flex sg:flex-1 sg:min-w-0 sg:items-center sg:text-start sg:break-keep sg:[overflow-wrap:anywhere] sg:[&.price-visible]:hidden sg:group-data-[recovery]/dock:@max-[15rem]/amount:hidden"
+            className="dock-open sg:px-0! sg:has-[[data-compact-rates]]:py-0! sg:flex sg:flex-1 sg:min-w-0 sg:items-center sg:text-start sg:break-keep sg:[overflow-wrap:anywhere] sg:[&.price-visible]:hidden sg:group-data-[recovery]/dock:@max-[15rem]/amount:hidden"
             data-tool={action}
             data-value=""
             aria-busy={pending || undefined}

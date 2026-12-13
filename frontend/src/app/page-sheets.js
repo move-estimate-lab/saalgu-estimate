@@ -1,4 +1,5 @@
-import { pairedFieldSheet, sheetDialogClass } from '../shared/ui/panel-style';
+import { scheduleSheet } from '../features/plan/ui/schedule-layout';
+import { sheetDialogClass } from '../shared/ui/panel-style';
 import { firstIncompleteQuestion } from '../features/navigation/services/question-completion';
 import { finishVanPlan } from './plan/van-flow';
 import { stage } from '../features/navigation/model/stages';
@@ -83,14 +84,17 @@ function renderSheet(k) {
   const sheetLayout = {
     search: 'sg:[--panel-limit:100dvh]',
     editService: 'sg:[--panel-limit:100dvh]',
-    call: 'callback sg:[--panel-limit:100dvh] sg:h-[min(640px,92dvh,var(--panel-room))]',
+    call: [
+      'callback sg:[--panel-limit:100dvh] sg:h-[min(640px,92dvh,var(--panel-room))]',
+      'sg:[@media(max-height:540px)]:h-(--panel-room)! sg:[@media(max-height:540px)]:[--head-space:4px]!',
+    ].join(' '),
     dial: 'sg:[--panel-limit:100dvh] sg:has-[.dial-summary]:h-[min(408px,var(--panel-room))]',
   };
   const subject = answerSheet(k, d);
   const draft = subject && answerSession.open(subject, d);
   if (!draft) answerSession.close();
   modal.dataset.frame = k === 'looseBreakdown' ? 'anchored' : 'fit';
-  const layout = subject?.kind === 'schedule' ? pairedFieldSheet : sheetLayout[k];
+  const layout = subject?.kind === 'schedule' ? scheduleSheet : sheetLayout[k];
   modal.className = sheetDialogClass + ' ' + (layout || '');
   if (k === 'call') applyEntryContact(consultationDraft.data, currentProfile.read());
   const sheet = estimateSheets[k];

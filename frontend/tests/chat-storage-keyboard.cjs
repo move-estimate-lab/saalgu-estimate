@@ -2,6 +2,8 @@
 // while modelling both browser behaviours: a shorter page and a shorter,
 // panned visual viewport with the layout viewport left at its original size.
 const assert = require('node:assert/strict');
+// Include a short phone with the address bar open and inline close active.
+process.env.SIZES ||= '320x416,320x480,390x800,1280x900';
 const { exercise } = require('./support/estimate-session.cjs');
 const { chooseDate } = require('./calendar-field.cjs');
 const { settledPosition } = require('./support/settled-position.cjs');
@@ -20,6 +22,19 @@ async function visiblePoint(control) {
   });
   assert(point.inView, String(control) + ' is covered ' + JSON.stringify(point));
   return point;
+}
+
+// An input can still be tapped at the centre even if the panel close
+// button is covering the last part of a Hangul composition.
+async function checkClearance(input, close) {
+  const field = await input.boundingBox();
+  const button = await close.boundingBox();
+  assert(field && button);
+  assert(
+    field.x + field.width <= button.x || button.x + button.width <= field.x ||
+    field.y + field.height <= button.y || button.y + button.height <= field.y,
+    'the close button overlaps ' + input,
+  );
 }
 
 async function tapInPlace(page, control) {
@@ -100,6 +115,7 @@ async function scheduleKeyboard({ page, tap, act, packing, viewport, shot }, van
     await visiblePoint(arrival);
     await visiblePoint(day);
     await visiblePoint(close);
+    await checkClearance(arrival, close);
     assert((await visiblePoint(save)).height >= 44);
     assert.equal(await page.evaluate(() => scrollY), background);
     const dayVisible = await dialog.getByRole('group', { name: '받는 날', exact: true }).evaluate((group) =>
@@ -181,6 +197,7 @@ async function scheduleKeyboard({ page, tap, act, packing, viewport, shot }, van
     await arrival.selectText();
     await page.keyboard.insertText('오후 3시 반');
     assert.equal(await arrival.inputValue(), '오후 3시 반');
+    await checkClearance(arrival, close);
     const field = await visiblePoint(arrival);
     const action = await visiblePoint(save);
     assert(action.y + action.height / 2 - (field.y - field.height / 2) <= 120, 'time and Save cannot be read together');

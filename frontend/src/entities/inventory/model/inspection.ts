@@ -20,3 +20,24 @@ export function kindTip(name: string) {
   if (name === '책상') return '높이 조절 장치나 책장이 붙어 있는지 확인해 보세요.';
   return '제품의 생김새나 모델명으로 종류를 확인해 보세요.';
 }
+
+const measurements: Readonly<Record<string, string>> = {
+  세탁기: '문 안쪽 용량 표시',
+  건조기: '문 안쪽 용량 표시',
+  냉장고: '문 안쪽 용량 표시',
+  에어컨: '실내기 옆 모델명',
+  TV: '뒷면 크기 표시',
+  침대: '매트리스 옆면 표시',
+  책상: '상판 가로 길이',
+  소파: '앉을 수 있는 인원',
+  옷장: '문 개수',
+};
+
+export function inspectionCue(name: string, kindOnly: boolean) {
+  if (kindOnly) {
+    if (name === '세탁기') return '앞문인지 윗뚜껑인지 확인';
+    if (name === '냉장고') return '문이 열리는 방향 확인';
+    return '모양이나 모델명 확인';
+  }
+  return (measurements[name] || '모델명과 크기') + ' 확인';
+}

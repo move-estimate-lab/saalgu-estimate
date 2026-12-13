@@ -15,7 +15,7 @@ export function MoveDateOptions({
   return (
     <div
       className={
-        'sg:grid sg:grid-rows-[auto_repeat(3,1fr)] ' +
+        'sg:grid sg:grid-rows-[auto_repeat(3,1fr)] sg:@min-[34rem]/schedule:grid-cols-3 sg:@min-[34rem]/schedule:grid-rows-[auto_1fr] sg:@min-[34rem]/schedule:[&>span]:col-span-full sg:@min-[34rem]/schedule:[&>button]:px-2! sg:@min-[34rem]/schedule:[&>button]:gap-1! ' +
         (compact ? 'sg:gap-1.5 sg:[&>button]:min-h-touch! sg:[&>button]:py-1!' : 'sg:gap-2.5')
       }
       role="group"

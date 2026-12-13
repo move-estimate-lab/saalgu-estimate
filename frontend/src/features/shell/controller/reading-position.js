@@ -51,11 +51,11 @@ function visibleBounds({ padded = true, pinned = null } = {}) {
 }
 // The visible price and the dock fallback must agree, including sub-pixel
 // clipping under the header and progress indicator at small widths.
-export function fullyInView(element) {
+export function fullyInView(element, { tolerance = 0 } = {}) {
   if (!element) return false;
   const rect = element.getBoundingClientRect();
   const { top, bottom } = visibleBounds({ padded: false, pinned: pinnedHeading(element) });
-  return rect.height > 0 && rect.top >= top && rect.bottom <= bottom;
+  return rect.height > 0 && rect.top >= top - tolerance && rect.bottom <= bottom + tolerance;
 }
 let pendingReveal = 0;
 let settleTravel;

@@ -7,7 +7,9 @@ export function inventoryPreview(document: EstimateDocument) {
   const limit = cargo.length > 6 ? 4 : cargo.length;
   const remaining = cargo.slice(limit);
   return {
-    single: cargo.length === 1 && !cargo[0].notes.length && !packing.length && !cargoNote,
+    // A single work note still fits with the item. Multiple notes and a
+    // free-form memo need the full-width detail layout.
+    single: cargo.length === 1 && cargo[0].notes.length <= 1 && !cargoNote,
     total: inventoryQuantity(cargo),
     items: cargo.slice(0, limit),
     remaining,

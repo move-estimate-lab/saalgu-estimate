@@ -13,7 +13,7 @@ export function useInventoryQuote(target: InventoryTarget, answering = false) {
   const { quote, status, retry } = useEstimatePreview(candidate, valid);
   return {
     valid,
-    summary: inventoryPriceSummary(candidate, candidate.inventory ?? [], quote, answering),
+    summary: inventoryPriceSummary({ target: candidate, quote, answering }),
     status,
     retry,
   };

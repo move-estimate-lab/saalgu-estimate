@@ -46,9 +46,11 @@ export function EstimateHeader({ page }: { page: EstimatePageModel }) {
               type="button"
               variant="text"
               className="link sg:whitespace-nowrap"
+              aria-label="연락처 입력"
               data-act="contactSection"
             >
-              연락처 입력
+              <span className="sg:max-[359px]:hidden">연락처 입력</span>
+              <span className="sg:min-[359px]:hidden">연락처</span>
             </Button>
           ) : (
             <Button

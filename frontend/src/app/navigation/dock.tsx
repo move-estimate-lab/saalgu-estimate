@@ -10,7 +10,7 @@ import { projectAction } from '../../shared/ui/DockAction';
 import { go } from '../../features/navigation/ui/QuestionControls';
 import { showingTrip } from '../../features/navigation/current-trip';
 import { currentStopContinue, currentStopQuestion, reusableStreet } from '../../features/address/current-phase';
-import { fullyInView, visibleBounds, reduceMotion, reveal } from '../../features/shell/controller/reading-position';
+import { fullyInView, isSideDock, visibleBounds, reduceMotion, reveal } from '../../features/shell/controller/reading-position';
 import { focusPoint } from '../../shared/browser/focus';
 import { followQuestion } from '../../features/navigation/controller/follow-question';
 import { submissionState } from '../../features/consultation/model/submission-state';
@@ -200,7 +200,19 @@ function scheduleStepHint() {
   hintFrame = requestAnimationFrame(() => {
     hintFrame = 0;
     const dock = document.querySelector('.quote-dock .dock-open');
-    if (dock) dock.classList.toggle('price-visible', fullyInView(document.querySelector('#reviewPrice')));
+    if (dock) {
+      const priceVisible = fullyInView(document.querySelector('#reviewPrice'));
+      dock.classList.toggle('price-visible', priceVisible);
+      // Reuse the unused price slot only when the next check lies below
+      // the usable viewport. Never push the consultation button down.
+      const bar = dock.closest('.quote-dock');
+      const next = priceVisible && bar?.querySelector('[data-check-jump]') &&
+        document.querySelector('#reviewQuestions [data-check-shortcut]');
+      // Ignore the button's padding. A clipped border alone must not repeat the cue.
+      const cue = next && next.firstElementChild?.getBoundingClientRect();
+      const below = cue && (cue.top + cue.bottom) / 2 > visibleBounds({ padded: false }).bottom;
+      bar?.toggleAttribute('data-checks-below', Boolean(below && !isSideDock(bar)));
+    }
     updateStepHint();
   });
 }

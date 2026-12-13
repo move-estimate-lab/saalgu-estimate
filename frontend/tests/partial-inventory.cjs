@@ -80,6 +80,20 @@ async function run(browser, viewport, kind) {
     await finishCargo(page);
     for (const name of ['큰 짐은 이게 전부예요', '없어요'])
       await page.getByRole('button', { name, exact: true }).tap();
+    // A hidden button in the full list has the same edit command. Returning
+    // from the item panel must return to the actual visible shortcut.
+    const shortcut = checklist.locator('[data-check-shortcut]');
+    await shortcut.waitFor();
+    await page.waitForTimeout(320);
+    const point = await shortcut.boundingBox();
+    await shortcut.tap();
+    await answer(kind);
+    await sheet.waitFor({ state: 'hidden' });
+    await page.goBack();
+    await panel.waitFor({ state: 'hidden' });
+    await page.waitForTimeout(260);
+    assert(await shortcut.evaluate(el => document.activeElement === el), 'lost inventory shortcut');
+    assert(Math.abs((await shortcut.boundingBox()).y - point.y) <= 2, 'inventory cancel shifted the quote');
     await openChecks();
     await question.waitFor();
     assert.match(await question.innerText(), /8kg/);

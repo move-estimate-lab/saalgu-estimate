@@ -1,4 +1,5 @@
 import { PreviewRecovery, type PreviewState } from '../../quote/ui/preview-status';
+import { QuoteSpinner } from '../../quote/ui/QuoteSpinner';
 import { UpdatedValue } from '../../../shared/ui/UpdatedValue';
 import { ComparisonCard } from '../../quote/ui/ComparisonCard';
 import { comparisonTerms, reviewCharges } from '../services/assumptions';
@@ -10,20 +11,23 @@ import { textValue } from '../../../shared/model/text';
 import { pictogram } from '../../shell/ui/art';
 import { estimate } from '../../../entities/quote/preview';
 import { LiveRegion } from '../../../shared/ui/LiveRegion';
-function reviewRates(d, q, readOnly, recovery) {
+function reviewRates(d, q, readOnly, recovery, pending: boolean) {
   return (
     <>
       <div
         id={readOnly ? undefined : 'reviewPrice'}
         className="review-total sg:flex sg:flex-wrap sg:items-center sg:justify-between sg:gap-2 sg:[&_h1]:m-0 sg:[&_h1]:text-base"
       >
-        <h1>{estimateHeading(d, true)}</h1>
+        <h1 className="sg:inline-flex sg:items-center sg:gap-1">
+          {estimateHeading(d, true)}
+          {!readOnly && <QuoteSpinner pending={pending} />}
+        </h1>
         <div className="sg:flex sg:items-center sg:gap-1 sg:empty:hidden">
           {recovery}
           {!readOnly && toolBtn('quote', recovery ? '상세 ›' : '상세·비교 ›', '', 'save-review', 'link')}
         </div>
       </div>
-      <div className="review-rates sg:my-2 sg:[@media(max-height:540px)]:my-0 sg:[@media(max-height:540px)]:[&>.rate-choice]:py-0.5 sg:grid sg:divide-y sg:divide-divider">
+      <div className="review-rates sg:my-2 sg:[@media(max-height:610px)]:my-0 sg:[@media(max-height:610px)]:[&>.rate-choice]:py-0.5 sg:grid sg:divide-y sg:divide-divider">
         {q.options.map((option) => (
           <ComparisonCard.Rate
             className="rate-choice"
@@ -37,7 +41,7 @@ function reviewRates(d, q, readOnly, recovery) {
             {pictogram(option.type)}
             <span className="sg:break-keep">{textValue(option.label)}</span>
             <strong>
-              <UpdatedValue>{band(option)}</UpdatedValue>
+              {recovery ? band(option) : <UpdatedValue>{band(option)}</UpdatedValue>}
             </strong>
             {!readOnly && <ComparisonCard.Action>선택</ComparisonCard.Action>}
             {option.staff === '필요해요' && <small>주방 짐·옷 포장 포함</small>}
@@ -58,7 +62,7 @@ function reviewAssumptions(data, q) {
   if (q.rangeOnly) {
     const terms = comparisonTerms(data, q);
     return (
-      <span className="sg:grid sg:grid-cols-[auto_minmax(0,1fr)] sg:gap-x-2 sg:gap-y-0.5 sg:rounded-[10px] sg:bg-peach sg:px-3 sg:py-2 sg:[@media(max-height:540px)]:py-1 sg:text-ink">
+      <span className="sg:grid sg:grid-cols-[auto_minmax(0,1fr)] sg:gap-x-2 sg:gap-y-0.5 sg:rounded-[10px] sg:bg-peach sg:px-3 sg:py-2 sg:[@media(max-height:610px)]:py-1 sg:text-ink">
         <b className="sg:font-label">기준</b>
         <span className="distance-row">{terms.basis}</span>
         {terms.excluded && (
@@ -72,7 +76,7 @@ function reviewAssumptions(data, q) {
   }
   const { notes, extra, included } = reviewCharges(data, q);
   const excluded = extra.length ? (
-    <strong className="excluded-cost sg:mb-1.5 sg:[@media(max-height:540px)]:mb-1 sg:[@media(max-height:540px)]:py-1 sg:block sg:rounded-[10px] sg:bg-peach sg:px-3 sg:py-2 sg:text-ink sg:font-action sg:[&_b]:font-label sg:[&_span>span]:inline-block">
+    <strong className="excluded-cost sg:mb-1.5 sg:[@media(max-height:610px)]:mb-1 sg:[@media(max-height:610px)]:py-1 sg:block sg:rounded-[10px] sg:bg-peach sg:px-3 sg:py-2 sg:text-ink sg:font-action sg:[&_b]:font-label sg:[&_span>span]:inline-block">
       <b>미포함</b>
       {' · '}
       <span>
@@ -88,7 +92,7 @@ function reviewAssumptions(data, q) {
     ''
   );
   const inclusion = included.length ? (
-    <span className="included-charges sg:mb-1.5 sg:[@media(max-height:540px)]:mb-1 sg:flex sg:items-baseline sg:gap-2 sg:text-ink sg:[&_b]:shrink-0 sg:[&_b]:font-label">
+    <span className="included-charges sg:mb-1.5 sg:[@media(max-height:610px)]:mb-1 sg:flex sg:items-baseline sg:gap-2 sg:text-ink sg:[&_b]:shrink-0 sg:[&_b]:font-label">
       <b>포함</b>
       <span>
         {included.map((item, i) => (
@@ -123,7 +127,7 @@ function reviewQuote(d, q = estimate(d), { readOnly, costDetailAction, status }:
       <PreviewRecovery layout="summary" status={status} />
     ) : null;
   const heading = q.rangeOnly ? (
-    reviewRates(d, q, readOnly, recovery)
+    reviewRates(d, q, readOnly, recovery, status === 'pending')
   ) : (
     <div className="review-total amount sg:block">
       <div className="review-basis sg:flex sg:flex-wrap sg:items-baseline sg:gap-x-2 sg:text-muted sg:text-[14px] sg:[&_h1]:m-0 sg:[&_h1]:text-[14px] sg:[&_h1]:font-label">
@@ -149,7 +153,8 @@ function reviewQuote(d, q = estimate(d), { readOnly, costDetailAction, status }:
                 aria-live="polite"
                 aria-atomic="true"
               >
-                <UpdatedValue>{band(q)}</UpdatedValue>
+                {recovery ? band(q) : <UpdatedValue>{band(q)}</UpdatedValue>}
+                {status === 'pending' && <QuoteSpinner pending />}
               </strong>
               <span className="sg:shrink-0 sg:rounded-control sg:bg-peach sg:px-2.5 sg:py-2 sg:text-[14px] sg:max-[360px]:px-1.5 sg:font-label sg:text-accent">
                 {readOnly ? '비용 상세 ›' : recovery ? '상세 ›' : '상세·비교 ›'}
@@ -166,10 +171,10 @@ function reviewQuote(d, q = estimate(d), { readOnly, costDetailAction, status }:
   );
   return (
     <LiveRegion>
-      <section className="review-pricing" data-return-scope="pricing">
+      <section className="review-pricing" data-return-scope="pricing" aria-busy={status === 'pending' || undefined}>
         {heading}
         <p
-          className="price-caveat sg:mt-2 sg:mb-3 sg:[@media(max-height:540px)]:my-1 sg:empty:hidden sg:break-keep sg:text-[14px] sg:leading-[1.45] sg:text-muted"
+          className="price-caveat sg:mt-2 sg:mb-3 sg:[@media(max-height:610px)]:my-1 sg:empty:hidden sg:break-keep sg:text-[14px] sg:leading-[1.45] sg:text-muted"
           id={readOnly ? undefined : 'priceCaveat'}
         >
           {reviewAssumptions(d, q)}

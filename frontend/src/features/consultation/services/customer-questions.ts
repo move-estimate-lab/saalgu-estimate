@@ -2,7 +2,7 @@ import { inventoryTurns } from '../../../entities/inventory/model/turns';
 import { names, itemWork } from '@move-estimate-lab/quote-domain';
 import { stopNumbers } from '@move-estimate-lab/quote-domain/estimate-record';
 import { stopPrompts } from '../../../entities/address/model/stop-prompts';
-import { canCheckLift } from '../../../entities/address/model/lift-access';
+import { canCheckLift, liftRestrictionLabel } from '../../../entities/address/model/lift-access';
 import type { EstimateForm } from '../../../entities/estimate/model/form';
 import { estimateChecks, groupChecks, type EstimateCheck } from '../../../entities/estimate/services/follow-up';
 import { editCommand, stageForStop } from '../../navigation/model/stages';
@@ -13,9 +13,15 @@ export function followUpSummary(data: EstimateForm) {
   const checks = estimateChecks(data, { requestsShown: true });
   const remaining = new Set(checks);
   const targets = new Map<string, string>();
+  const actions: { row: EstimateCheck; label: string; target: string }[] = [];
+  function targetFor(row: EstimateCheck, target: string, label: string) {
+    if (targets.has(label)) return;
+    targets.set(label, target);
+    actions.push({ row, target, label });
+  }
   function prepare(row: EstimateCheck, target: string, label = row.label) {
     remaining.delete(row);
-    if (!targets.has(label)) targets.set(label, target);
+    targetFor(row, target, label);
   }
   for (const code of ['date', 'deliveryDate', 'size', 'scope', 'kitchen'] as const) {
     const row = checks.find((check) => check.code === code);
@@ -48,7 +54,7 @@ export function followUpSummary(data: EstimateForm) {
           break;
         case 'transport':
           if (row.status === '미입력') prepare(row, 'transport' + stop);
-          else if (canCheckLift(data, stop)) targets.set(place + ' 건물 운반 규정', 'transport' + stop);
+          else if (canCheckLift(data, stop)) targetFor(row, 'transport' + stop, place + ' 건물 운반 규정');
           break;
         case 'handoff':
           prepare(row, 'meeting' + stop, place + '에서 차량을 만날 곳');
@@ -89,7 +95,24 @@ export function followUpSummary(data: EstimateForm) {
   }
   const manual = checks.filter(({ code }) => code === 'manualAddress');
   if (manual.length === 2) manual.forEach((row) => remaining.delete(row));
-  const consultation = Object.values(groupChecks([...remaining])).flat();
+  const outstanding = [...remaining];
+  const consultation = Object.values(groupChecks(outstanding)).flat();
   if (manual.length === 2) consultation.push('직접 적은 출발지와 도착지 확인');
-  return { preparation: [...targets.keys()], targets, consultation };
+  // A customer can verify a lift restriction without selecting equipment.
+  // Keep that decision with staff and distinguish it from a missing fact.
+  const transport = stopNumbers.filter((stop) =>
+    outstanding.some((row) => row.code === 'transport' && row.stop === stop),
+  );
+  const restricted = transport.filter((stop) => liftRestrictionLabel(data, stop));
+  const decision = (restricted.length ? restricted : transport).map((stop) => names[stop]).join('·');
+  return {
+    preparation: [...targets.keys()],
+    targets,
+    actions,
+    consultation,
+    handoff: {
+      method: decision && decision + ' 운반 방법',
+      restriction: restricted.length ? decision + ' 운반' : '',
+    },
+  };
 }

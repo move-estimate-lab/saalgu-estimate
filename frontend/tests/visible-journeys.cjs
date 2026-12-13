@@ -12,6 +12,8 @@ for (const key of variants) assert(['localhost','127.0.0.1'].includes(new URL(ba
 mkdirSync(SHOTS, {recursive:true});
 const {visibleScreen} = require('./support/visible-screen.cjs');
 
+class JourneyStop extends Error {}
+
 async function run(browser, variant, profile, van, width) {
   const height=Number(process.env.HEIGHT || (width===320?568:800));
   const id = [variant,van?'van':'pack',profile,width].join('-');
@@ -51,7 +53,7 @@ async function run(browser, variant, profile, van, width) {
     if(['price','offer'].includes(profile) && result.priceAt !== undefined) {
       result.status='price';
       await shot('price');
-      throw Object.assign(new Error('가격 확인 후 자발적 종료'),{expected:true});
+      throw new JourneyStop('가격 확인 후 자발적 종료');
     }
     return frame;
   };
@@ -59,7 +61,7 @@ async function run(browser, variant, profile, van, width) {
     result.status='stopped';
     result.blocked=stage;
     await shot('stop');
-    throw Object.assign(new Error(stage),{expected:true});
+    throw new JourneyStop(stage);
   };
   const choose=async(stage,re,field=false)=>{
     const frame=await inspect(stage);
@@ -82,9 +84,14 @@ async function run(browser, variant, profile, van, width) {
     await choose(side+'Note',/전할 말 없어요/);
   };
   const rememberWasher=async view=>{
-    // An icon by itself isn't a question. The rule is identical for all views.
-    if(!/세탁기(?:·[가-힣]+)*도 (?:함께 )?옮기세요/.test(view.text))return;
-    result.reminder=true;
+    // One-item vans have no household reminder. Exercise a customer who
+    // remembers another item on seeing the labelled tile, and record it separately.
+    const prompt = /세탁기(?:·[가-힣]+)*도 (?:함께 )?옮기세요/.test(view.text);
+    if (prompt) result.reminder = true;
+    if (!prompt) {
+      if (!van || alt || profile !== 'omission' || !view.controls.some(c => c.text === '세탁기')) return;
+      result.recalledFromTile = true;
+    }
     if(profile!=='omission' || result.actions.some(a=>a.stage==='washer'))return;
     if(view.controls.some(c=>c.text.includes('더 담을'))) await choose('return',/더 담을/);
     await choose('washer',/^세탁기$/);
@@ -257,8 +264,25 @@ async function run(browser, variant, profile, van, width) {
       }
     }
     await receipt();
+    // After measuring the untouched first view, use the visible hit area
+    // to check a subsequent edit. A locator tap could scroll it into place.
+    if (process.env.VERIFY_JOURNEYS === '1' && !alt && !van && ['known-size', 'prompted'].includes(profile)) {
+      const view = await inspect('beforeList');
+      const item = view.controls.find(button => /^짐 목록.*책상/.test(button.text));
+      assert(item, 'desk not visible before opening the list');
+      await page.touchscreen.tap(item.x, item.y);
+      const panel = page.locator('#quoteTools[open]');
+      await panel.waitFor();
+      assert.match(await panel.innerText(), /책상/);
+      await page.goBack();
+      await panel.waitFor({state:'hidden'});
+      const after = await inspect('afterList');
+      const restored = after.controls.find(button => button.text === item.text);
+      assert(restored && Math.abs(restored.y - item.y) <= 1, 'cancel moved the inventory row');
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.tool), 'inventory');
+    }
   } catch (error) {
-    if(!error.expected)result.errors.push(String(error).slice(0,180));
+    if(!(error instanceof JourneyStop))result.errors.push(String(error).slice(0,180));
   } finally {
     result.horizontalOverflow=result.frames.some(f=>f.clipped);
     await ctx.close();
@@ -282,15 +306,17 @@ function verifyOutcome(result) {
   assert.equal(result.status, repair ? 'repaired' : profile === 'keep' ? 'saved' : 'review',
     id + ' stopped at ' + result.blocked);
   assert(firstView.directSave, id + ' save not visible on first review');
-  if (profile === 'unsure-desk') {
-    assert(firstView.items, id + ' the desk edit target is behind the footer');
+  assert(firstView.items, id + ' inventory editing is behind the footer');
+  if (['unsure-desk','known-size','prompted'].includes(profile)) {
     assert(firstView.desk, id + ' the single item is not visible on the first review');
   }
   if (profile === 'keep') assert(result.reopened, id + ' saved estimate not resumed');
   if (repair) assert(result.sameServiceState, id + ' service changed during inventory edit');
   const hasDesk = repair || ['one','omission','known-size','prompted','unsure-desk'].includes(profile);
   assert.equal(recorded.desk, hasDesk, id + ' desk');
-  assert.equal(recorded.washer, profile === 'omission', id + ' prompted washing machine');
+  if (result.van && hasDesk) assert(!result.reminder, id + ' household reminder leaked into van');
+  if (profile === 'omission') assert(result.van ? result.recalledFromTile : result.reminder, id + ' visible recall');
+  assert.equal(recorded.washer, profile === 'omission', id + ' washing machine');
   assert.equal(recorded.pickup, profile === 'prompted' || profile === 'origin-only', id + ' origin');
   assert.equal(recorded.arrival, profile === 'prompted', id + ' destination');
   const uncertain = ['no-plan','unsure-desk','unsure-repair'].includes(profile) ||

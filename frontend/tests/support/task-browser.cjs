@@ -52,11 +52,14 @@ async function runTask(browser, { url, scenario, viewport, out }) {
     }
     return frame;
   };
+  // AssertionError also has an expected property. Only an intentional
+  // stop from this particular journey may skip error recording.
+  const stopped = new Error('The required action is not visible');
   async function stop(kind, stage) {
     result.status = kind;
     result.blocked = stage;
     await shot('stop');
-    throw Object.assign(new Error(stage), { expected: true });
+    throw stopped;
   }
   async function see(stage, pattern) {
     if (!pattern.test((await record(stage)).text)) return stop('not-visible', stage);
@@ -174,7 +177,8 @@ async function runTask(browser, { url, scenario, viewport, out }) {
       scenario.checkVersions(versions);
     }
   } catch (error) {
-    if (!error.expected) {
+    if (error !== stopped) {
+      result.status = 'failed';
       result.errors.push(String(error).slice(0, 190));
       await shot('error').catch(() => {});
     }

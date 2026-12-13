@@ -1,11 +1,14 @@
-import { isHouseholdPacking, singleItemPrompt } from '../../../entities/inventory/model/packing-check';
+import { inventoryRecall } from '../../../entities/inventory/model/packing-check';
 import { inventoryQuantity } from '../../../entities/inventory/model/quantity';
 import { itemWork, band, homeCarry, needsHandlingQuote, loadInfo, unknown } from '@move-estimate-lab/quote-domain';
 import { carryCostSummary } from '../../../entities/quote/model/charges';
 import type { Preview } from '../../../entities/quote/contracts/preview';
-import type { InventoryItem, InventoryTarget } from '../../../entities/inventory/model/types';
+import type { InventoryTarget } from '../../../entities/inventory/model/types';
 
-export function inventoryPriceSummary(target: InventoryTarget, items: InventoryItem[], quote: Preview, answering = false) {
+type InventoryPreview = { target: InventoryTarget; quote: Preview; answering: boolean };
+
+export function inventoryPriceSummary({ target, quote, answering }: InventoryPreview) {
+  const items = target.inventory ?? [];
   const quantity = inventoryQuantity(items);
   let label = '예상 비용';
   if (quote.rangeOnly) label = '방식별 비교';
@@ -18,8 +21,9 @@ export function inventoryPriceSummary(target: InventoryTarget, items: InventoryI
   else if (items.some((item) => item.disassemble || item.install))
     note = '기사님 작업비 별도';
   else if (itemWork.labels(items, 'unconfirmed').label) note = '추가 작업비 미반영';
-  else if (answering && items.length === 1 && !isHouseholdPacking(target))
-    note = singleItemPrompt(items);
-  else if (!quote.rangeOnly && quantity) note = '짐 ' + quantity + '개';
+  else {
+    if (answering) note = inventoryRecall(target);
+    if (!note && !quote.rangeOnly && quantity) note = '짐 ' + quantity + '개';
+  }
   return { label, rangeOnly: quote.rangeOnly, amount: quote.rangeOnly ? quantity + '개 선택' : band(quote), note };
 }

@@ -1,3 +1,4 @@
+import { PreparationCue } from '../../consultation/ui/PreparationCue';
 import { Button } from '../../../shared/ui/Button';
 import { DisclosureSummary } from '../../../shared/ui/DisclosureSummary';
 import { optionPrices } from '../../quote/ui/CostBreakdown';
@@ -31,8 +32,8 @@ export function SavedPlanCard({ card, canCompare }: { card: SavedCard; canCompar
       )}
       {preparation && preparation.count > 0 && (
         <p className="sg:my-2 sg:break-keep sg:text-note sg:leading-relaxed sg:text-muted">
-          <strong className="sg:font-label sg:text-ink">확인할 항목 {preparation.count}개</strong> ·{' '}
-          {preparation.preview}
+          <strong className="sg:font-label sg:text-ink">확인할 항목 {preparation.count}개</strong>
+          <PreparationCue task={preparation.next} />
         </p>
       )}
       {card.options && (

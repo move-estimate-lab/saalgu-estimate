@@ -1,6 +1,7 @@
+import { PreparationShortcut } from './PreparationShortcut';
 import { PreparationList } from './PreparationList';
 import { DisclosureSummary } from '../../../shared/ui/DisclosureSummary';
-import { preparationOverview } from '../preparation';
+import type { Preparation } from '../preparation';
 import { textValue } from '../../../shared/model/text';
 function followUpList(title, items) {
   if (!items.length) return '';
@@ -15,8 +16,8 @@ function followUpList(title, items) {
     </section>
   );
 }
-function questionSummary(data, { readOnly = false } = {}) {
-  const { tasks, consultation, count, preview, first } = preparationOverview(data);
+function questionSummary(preparation: Preparation, { readOnly = false } = {}) {
+  const { tasks, consultation, count, remaining, next, decision } = preparation;
   if (readOnly) {
     const total = count + consultation.length;
     return total ? (
@@ -32,27 +33,36 @@ function questionSummary(data, { readOnly = false } = {}) {
   }
   if (!count && !consultation.length) return null;
   return (
-    <details className="check-later sg:mb-1 sg:rounded-control sg:bg-paper sg:px-3">
-      <DisclosureSummary className="sg:-mx-2 sg:px-2 sg:gap-2 sg:text-note sg:leading-snug sg:[&>span:last-child]:ml-0">
-        <span className="sg:shrink-0 sg:font-action">
-          {count ? '확인할 항목 ' + count + '개' : '상담에서 확인할 내용'}
-        </span>
-        <span className="sg:ml-auto sg:min-w-0 sg:truncate sg:font-normal sg:text-muted sg:[details[open]>summary>&>*]:hidden">
-          {count ? (
-            <>
-              <span className="sg:@max-[19rem]/estimate:hidden">{preview}</span>
-              <span className="sg:@min-[19rem]/estimate:hidden">{first}</span>
-            </>
-          ) : (
-            consultation.length + '개'
-          )}
-        </span>
-      </DisclosureSummary>
-      <div className="follow-ups sg:grid sg:gap-3 sg:pb-3">
-        <PreparationList tasks={tasks} />
-        {followUpList(count ? '상담에서 확인할 내용' : '', consultation)}
-      </div>
-    </details>
+    <div
+      className="sg:group/checks sg:mb-1 sg:rounded-control sg:bg-paper sg:px-3 sg:[@media(max-height:540px)]:data-[compact=true]:has-[details:not([open])]:grid sg:[@media(max-height:540px)]:data-[compact=true]:grid-cols-[auto_minmax(0,1fr)] sg:items-center sg:gap-x-1"
+      data-compact={next?.subject === 'spec' && !decision}
+    >
+      <details className="check-later sg:peer sg:group/check">
+        <DisclosureSummary className="sg:-mx-1 sg:gap-1.5 sg:px-1 sg:text-note sg:leading-snug sg:[&>span:last-child]:ml-0">
+          <span data-check-count="" className="sg:shrink-0 sg:font-action sg:[@media(max-height:540px)]:group-data-[compact=true]/checks:text-[13px]">
+            {count ? (
+              <>확인할 항목 <span className="sg:[@media(max-height:540px)]:group-data-[compact=true]/checks:group-not-open/check:block">{count}개</span></>
+            ) : '상담에서 확인할 내용'}
+          </span>
+          <span className="sg:ml-auto sg:min-w-0 sg:text-end sg:font-normal sg:text-muted sg:break-keep sg:[overflow-wrap:anywhere] sg:@max-[19rem]/estimate:text-[13px]">
+            {!count ? decision || consultation.length + '개' : decision
+              ? '상담 · ' + decision
+              : <span className="sg:group-open/check:hidden sg:[@media(max-height:540px)]:group-data-[compact=true]/checks:hidden">{remaining}</span>}
+          </span>
+        </DisclosureSummary>
+        <div className="follow-ups sg:grid sg:gap-3 sg:pb-3">
+          <PreparationList tasks={tasks} />
+          {followUpList(count ? '상담에서 확인할 내용' : '', consultation)}
+        </div>
+      </details>
+      {next && (
+        // The expanded list contains the same command. Give the shortcut
+        // its own return scope even in browsers that don't focus a tap.
+        <div data-return-scope="check-shortcut" className="sg:min-w-0 sg:peer-open:hidden">
+          <PreparationShortcut task={next} />
+        </div>
+      )}
+    </div>
   );
 }
 

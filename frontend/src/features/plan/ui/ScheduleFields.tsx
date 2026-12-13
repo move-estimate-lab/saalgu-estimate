@@ -18,6 +18,7 @@ import { staffPriceHint } from '../price-labels';
 import { ActionIcon } from '../../../shared/ui/ActionIcon';
 import { vehicleOnly } from '@move-estimate-lab/quote-domain';
 import { textValue } from '../../../shared/model/text';
+import { scheduleRow } from './schedule-layout';
 import { PickupDateField } from './PickupDateField';
 
 function StoragePeriodField({ estimate, attr, onChange, compact = false }: {
@@ -32,20 +33,21 @@ function StoragePeriodField({ estimate, attr, onChange, compact = false }: {
     <div
       data-panel-field-group={compact ? '' : undefined}
       className={compact
-        ? 'rough-period sg:grid sg:min-w-0 sg:grid-cols-[auto_minmax(0,1fr)] sg:items-center sg:gap-3 sg:@max-[11.5rem]/schedule:grid-cols-1 sg:[@container_fields_(max-height:180px)]:min-h-[100cqh]'
+        ? scheduleRow + ' rough-period sg:[@container_fields_(max-height:180px)]:min-h-[100cqh]'
         : 'rough-period sg:mb-4'}
       hidden={Boolean(estimate.date && estimate.pickupDate)}
     >
-      <div className={compact ? "sg:text-note sg:font-label" : "period-label sg:mb-1 sg:font-label"}>
-        <label htmlFor={id}>예상 보관 기간 <span className="sg:font-normal sg:text-muted">(선택)</span></label>
-      </div>
+      <label htmlFor={id} className={compact ? undefined : 'period-label sg:mb-1 sg:block sg:font-label'}>
+        <span className={compact ? 'sg:[@media(max-height:567px)]:sr-only' : undefined}>예상 </span>보관 기간
+        <span className={compact ? 'sg:sr-only' : 'sg:font-normal sg:text-muted'}> (선택)</span>
+      </label>
       <TextInput
         className="sg:w-full sg:compact-fields:py-1!"
         id={id}
         maxLength={estimateLimits.text}
         {...(attr && {[attr]: 'storagePeriod'})}
         onChange={onChange && (e => onChange(e.currentTarget.value))}
-        placeholder={compact ? '예) 2주' : '예) 10일, 2주, 한 달'}
+        placeholder={compact ? '예) 2주 (선택)' : '예) 10일, 2주, 한 달'}
         defaultValue={textValue(estimate.storagePeriod)}
       />
     </div>

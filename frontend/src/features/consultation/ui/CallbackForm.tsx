@@ -9,6 +9,8 @@ import {
   ContactPreferences,
 } from '../../contact/ui/ContactFields';
 import { photoChoice } from '../../inventory/ui/inventory';
+import { preparationOverview } from '../preparation';
+import { ContactReviewHeading } from './ContactReviewHeading';
 import { requestsForm } from './AdditionalRequests';
 
 function consultationConflicts(conflicts) {
@@ -45,15 +47,16 @@ function callbackForm(session, conflicts, media) {
         <ContactFields data={data} />
         <ContactTimeField data={data} attr="data-call" />
       </ContactLayout>
-      <RequiredConsents data={data} />
       <Button
         type="button"
         variant="secondary"
-        className="group callback-review-link sg:mt-4 sg:mb-2 sg:flex sg:w-full sg:items-center sg:justify-between sg:text-base!"
+        className="callback-review-link sg:mt-3 sg:mb-2 sg:flex sg:w-full sg:items-center sg:gap-2 sg:text-note! sg:[@media(max-height:540px)]:my-1! sg:[@media(max-height:540px)]:min-h-touch! sg:[@media(max-height:540px)]:py-1!"
         data-act="callReview"
       >
-        이사 정보 확인 <span aria-hidden="true">›</span>
+        <ContactReviewHeading preparation={data.size ? preparationOverview(data) : undefined} />
+        <span aria-hidden="true">›</span>
       </Button>
+      <RequiredConsents data={data} />
       {requestsForm(data, { compact: true })}
       {photoChoice(media)}
       <details className="call-options sg:mt-2 sg:border-t sg:border-divider sg:text-note">

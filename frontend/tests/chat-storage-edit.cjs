@@ -151,18 +151,44 @@ async function editDates(browser, van, width, height) {
       return !el.contains(document.elementFromPoint(r.left+r.width/2, r.bottom-2));
     }).map(el => el.getAttribute('aria-label') || el.innerText || el.placeholder));
     assert.deepEqual(clipped, []);
+    const ride = panel.getByRole('group', { name: '트럭 동승', exact: true });
+    const checkRide = async () => {
+      const buttons = await ride.getByRole('radio').evaluateAll(radios =>
+        radios.map(radio => {
+          const { top, width, height } = radio.labels[0].getBoundingClientRect();
+          return { top, width, height, value: radio.value };
+        }));
+      assert.deepEqual(buttons.map(b => b.value), van ? ['yes', 'no', 'later'] : []);
+      for (const b of buttons) {
+        assert(b.width >= 44 && b.height >= 44, 'small ride touch target: ' + b.value);
+        for (const key of ['top', 'width', 'height'])
+          assert(Math.abs(b[key] - buttons[0][key]) <= 1, 'ride choices differ in ' + key);
+      }
+      return buttons;
+    };
+    const originalRide = await checkRide();
     const original = await geometry();
     await panel.getByRole('button', {name:'당일 이사', exact:true}).tap();
     assert.deepEqual(await geometry(),original,'switch to same day moves the schedule panel');
     assert.equal(await arrivalTime.count(),0);
+    if (van) {
+      const sameDayRide = await checkRide();
+      assert(Math.abs(sameDayRide[0].top - originalRide[0].top) <= 1, 'tab change moved ride options');
+      await ride.getByRole('radio', {name:/동승을 희망/}).tap();
+    }
     await panel.getByRole('button', {name:'보관 후 받기', exact:true}).tap();
     assert.deepEqual(await geometry(),original,'switch back to storage moves the schedule panel');
     assert.equal(await arrivalTime.inputValue(),arrival);
     assert.equal(await departureTime.inputValue(),van ? draft : '오전 9시');
+    if (van) {
+      assert(await ride.getByRole('radio', {name:/동승을 희망/}).isChecked());
+      await ride.getByRole('radio', {name:/아직 미정/}).tap();
+    }
     await arrivalTime.fill('취소할 시간');
     await p.goBack(); await panel.waitFor({state:'hidden'}); await end.waitFor();
     assert.equal(await review.innerText(),before);
     await start.tap(); await focused('dialog[data-estimate-sheet][open] [data-value=moveDate]');
+    if (van) assert(await ride.getByRole('radio', {name:/따로 이동/}).isChecked());
     if (!van) {
       // A long description is a single choice, even inside the smaller
       // storage row. Reopening it should offer the entire text for editing.
@@ -209,7 +235,7 @@ async function editDates(browser, van, width, height) {
   if (SHOTS) mkdirSync(SHOTS,{recursive:true});
   const b=await require(PW||'playwright')[WK?'webkit':'chromium'].launch({executablePath:WK||CHROME});
   try {
-    for (const [width,height] of [[320,480],[320,568],[390,800],[1280,900]])
+    for (const [width,height] of [[320,416],[320,480],[320,568],[390,800],[667,375],[1280,900]])
       await Promise.all([true,false].map(van=>editDates(b,van,width,height)));
   } finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

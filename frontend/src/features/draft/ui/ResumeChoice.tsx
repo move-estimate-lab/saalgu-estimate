@@ -1,3 +1,4 @@
+import { PreparationCue } from '../../consultation/ui/PreparationCue';
 import type { resumeCard } from '../adapter/resume-card';
 import { movingVan } from '../../shell/ui/MovingVan';
 import { ActionIcon } from '../../../shared/ui/ActionIcon';
@@ -6,7 +7,7 @@ import { Button } from '../../../shared/ui/Button';
 export function draftChoice(card: ReturnType<typeof resumeCard>) {
   return (
     <section className="draft-choice sg:mx-auto sg:grid sg:w-full sg:max-w-[34rem] sg:gap-3 sg:py-4 sg:sm:mt-8">
-      <div className="welcome sg:grid sg:gap-6 sg:rounded-[20px] sg:bg-surface sg:p-5 sg:shadow-sm">
+      <div className="welcome sg:grid sg:gap-5 sg:[@media(max-height:540px)]:gap-3 sg:rounded-[20px] sg:bg-surface sg:p-5 sg:shadow-sm">
         <div className="sg:flex sg:items-center sg:justify-between sg:gap-3">
           <div className="sg:grid sg:min-w-0 sg:gap-2">
             <h1 className="sg:text-[1.4rem] sg:font-semibold sg:leading-snug sg:break-keep sg:text-balance">
@@ -21,7 +22,10 @@ export function draftChoice(card: ReturnType<typeof resumeCard>) {
             className="sg:grid sg:grid-cols-[minmax(0,1fr)_auto] sg:items-center sg:gap-2 sg:px-3! sg:text-start sg:[&_svg]:size-4 sg:[&_svg]:text-muted">
             <span className="sg:grid sg:gap-1.5 sg:break-keep sg:text-base">
               확인할 항목 {card.preparation.count}개
-              <span className="sg:text-note sg:font-normal sg:text-muted">{card.preparation.preview}</span>
+              <PreparationCue task={card.preparation.next} />
+              {card.preparation.remaining && (
+                <span className="sg:text-note sg:font-normal sg:text-muted">{card.preparation.remaining}</span>
+              )}
             </span>
             <ActionIcon name="next" />
           </Button>

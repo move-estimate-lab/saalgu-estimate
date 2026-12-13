@@ -22,6 +22,8 @@ import {
   ContactPreferences,
 } from '../../contact/ui/ContactFields';
 import { PickupTimeField } from '../../plan/ui/ScheduleFields';
+import { ContactReviewHeading } from '../../consultation/ui/ContactReviewHeading';
+import { preparationOverview } from '../../consultation/preparation';
 import { requestsForm } from '../../consultation/ui/AdditionalRequests';
 import { photoChoice } from '../../inventory/ui/inventory';
 
@@ -55,7 +57,8 @@ export function ReviewAnswers({ estimate: d, page, children }: {
   const storing = hasStorage(d);
   // When three price options take up the first screen, keep the cargo
   // shortcut next to their common basis even on a short phone.
-  const comparingRates = deferredScope(d);
+  const comparingRates = deferredScope(d) && !d.cargo && (d.inventory?.length ?? 0) <= 1;
+  const preparation = preparationOverview(d);
   const missing = firstIncompleteQuestion(d);
   const remaining = missing !== stage.review ? remainingReview(d, missing) : null;
   const document = (
@@ -66,9 +69,9 @@ export function ReviewAnswers({ estimate: d, page, children }: {
           <EstimateCard.AnswerHeading title={contacting || fromCallback ? '신청 내용' : '이사 조건'}>
             {!contacting && !fromCallback && d.size && children}
           </EstimateCard.AnswerHeading>
-          {!comparingRates && <EstimateCard.Questions />}
+          {!comparingRates && <EstimateCard.Questions preparation={preparation} />}
           <EstimateCard.Inventory />
-          {comparingRates && <EstimateCard.Questions />}
+          {comparingRates && <EstimateCard.Questions preparation={preparation} />}
           <div data-return-group="">
             <EstimateCard.Date />
             {storing && <EstimateCard.Storage />}
@@ -97,11 +100,13 @@ export function ReviewAnswers({ estimate: d, page, children }: {
           {!booking && <ContactLayout className="optional-contact">
             <ContactTimeField data={d} attr="data-field" />
           </ContactLayout>}
-          <RequiredConsents data={d} />
-          <details className="contact-conditions">
-            <DisclosureSummary>이사 정보 확인</DisclosureSummary>
+          <details className="contact-conditions sg:group/contact">
+            <DisclosureSummary className="sg:min-w-0 sg:border-y sg:border-divider sg:text-note">
+              <ContactReviewHeading preparation={booking ? undefined : preparation} />
+            </DisclosureSummary>
             {document}
           </details>
+          <RequiredConsents data={d} />
           {!booking && <div className="review-tools">{requestsForm(d, { compact: true })}</div>}
           {photoChoice(media)}
           {go(reviewSubmitLabel(contacting))}
@@ -116,7 +121,7 @@ export function ReviewAnswers({ estimate: d, page, children }: {
     <>
       {document}
       {fromCallback ? go('전화 요청 계속', 'returnToCall') : remaining
-        ? go(remaining.action) : <ReviewIntakeActions estimate={d} />}
+        ? go(remaining.action) : <ReviewIntakeActions estimate={d} preparation={preparation} />}
     </>
   );
 }

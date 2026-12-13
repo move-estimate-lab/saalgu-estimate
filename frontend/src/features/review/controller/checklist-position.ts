@@ -1,9 +1,19 @@
-import { visibleBounds } from '../../shell/controller/reading-position';
+import { fullyInView, visibleBounds } from '../../shell/controller/reading-position';
 import { navigationState } from '../../navigation/model/interaction';
 import { restoreReadingPosition } from '../../navigation/controller/focus';
 import { focusPoint } from '../../../shared/browser/focus';
 
 const buttonSelector = '#reviewQuestions [data-act=reviewAnswer]';
+
+// The one-tap shortcut and the expanded list share the same command.
+// Only the control in the current disclosure state is a valid return target.
+function visibleTasks() {
+  const checks = document.querySelector<HTMLDetailsElement>('#reviewQuestions details');
+  const selector = checks?.open
+    ? '#reviewQuestions details [data-act=reviewAnswer]'
+    : '#reviewQuestions [data-check-shortcut]';
+  return [...document.querySelectorAll<HTMLButtonElement>(selector)];
+}
 
 // Direct visits from the saved-quote card should reveal the first complete
 // instruction, with the save action in reach above it on short phones.
@@ -25,7 +35,7 @@ export function openReviewChecklist() {
 export function checklistPosition(trigger = navigationState.lastTrigger) {
   if (!(trigger instanceof HTMLButtonElement) || !trigger.isConnected || !trigger.matches(buttonSelector))
     return;
-  const items = [...document.querySelectorAll(buttonSelector)];
+  const items = visibleTasks();
   return {
     value: trigger.dataset.value,
     index: items.indexOf(trigger),
@@ -37,10 +47,12 @@ export function checklistPosition(trigger = navigationState.lastTrigger) {
 export function restoreChecklist(position?: ReturnType<typeof checklistPosition>) {
   if (!position) return false;
   const summary = document.querySelector<HTMLElement>('#reviewQuestions summary');
-  const items = [...document.querySelectorAll<HTMLButtonElement>(buttonSelector)];
+  const items = visibleTasks();
   const same = items.find((item) => item.dataset.value === position.value);
   const next = same || items[position.index];
-  if (next) restoreReadingPosition(next, position.top);
+  if (next && fullyInView(next) && Math.abs(next.getBoundingClientRect().top - position.top) <= 1)
+    focusPoint(next);
+  else if (next) restoreReadingPosition(next, position.top);
   else if (summary && position.heading !== undefined) restoreReadingPosition(summary, position.heading);
   else
     focusPoint(

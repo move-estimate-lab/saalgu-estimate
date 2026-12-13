@@ -28,8 +28,8 @@ export const pairedFieldSheet = [
   'sg:[[data-short-viewport]_&]:[container:paired/size] sg:[[data-short-viewport]_&]:h-(--panel-room) sg:[[data-short-viewport]_&>.sheet-body]:[container:fields/size] sg:[[data-short-viewport]_&>.sheet-body]:py-1!',
   // When the browser pans the sheet as a whole, keep the active pair next
   // to the action. The other fields remain in the same scrollable body.
-  'sg:[[data-overlay-keyboard]_&:has([data-panel-field-row]_input:focus)]:[--trim:8px]!',
-  'sg:[[data-overlay-keyboard]_&>.sheet-body:has([data-panel-field-row]_input:focus)]:[container:fields/size] sg:[[data-overlay-keyboard]_&>.sheet-body:has([data-panel-field-row]_input:focus)]:h-16',
+  'sg:[[data-overlay-keyboard]_&:has([data-panel-field-group]_input:focus)]:[--trim:8px]!',
+  'sg:[[data-overlay-keyboard]_&>.sheet-body:has([data-panel-field-group]_input:focus)]:[container:fields/size] sg:[[data-overlay-keyboard]_&>.sheet-body:has([data-panel-field-group]_input:focus)]:h-16',
   'sg:[&>.panel-footer]:pt-[max(4px,calc(10px-var(--trim)))]! sg:[&>.panel-footer_.go]:min-h-[calc(52px-var(--trim))]! sg:[&>.panel-footer_.go]:py-1!',
   // Keep the close action next to the inputs when a standalone title
   // would cover the focused row. The dialog keeps its accessible name.

@@ -86,3 +86,25 @@ export function dockAccessibleName(
   const uniqueDetails = new Set(details.flatMap((detail) => detail.split(' · ')).filter(Boolean));
   return [title, ...uniqueDetails].join(' · ');
 }
+
+type Rate = Extract<Preview, { rangeOnly: true }>['options'][number];
+
+function rateName(option: Rate) {
+  if (option.help) return option.help === '있음' ? '함께' : '집 안까지';
+  switch (option.type) {
+    case '단순 운송': return '차량만';
+    case '포장이사': return '포장';
+    case '반포장이사': return '반포장';
+    case '일반이사': return '일반';
+    default: return option.label;
+  }
+}
+
+// Keep each range attached to its own service. Their combined min/max
+// could mask an edit and would look like a single selected service.
+export function comparisonAmounts(options: Rate[]) {
+  return options.map((option) => {
+    const amount = band(option);
+    return { label: rateName(option), amount, description: option.label + ' ' + amount };
+  });
+}

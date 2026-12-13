@@ -1,3 +1,4 @@
+import { deferredScope } from '@move-estimate-lab/quote-domain/selection';
 import { staffSession } from '../staff-session';
 import { stage, stopForStage } from '../../features/navigation/model/stages';
 import type { PriceDockView } from '../../features/quote/ui/PriceDock';
@@ -28,6 +29,7 @@ export function currentDockView(quote: ReturnType<typeof estimate> | null): Pric
   return {
     kind: schedule ? 'schedule' : inventory ? 'inventory' : 'estimate',
     data: d,
+    compareRates: questionFlow.step === stage.review && deferredScope(d),
     quote: quote || estimate(d),
     streetInput: stop !== undefined && turn === 'address' + stop ? stop : undefined,
     vanStep: onVanStep() ? vanFlowState.step : '',

@@ -19,7 +19,7 @@ export function ServiceChoices({ choices, selected, editing, children }: Props) 
         <Fragment key={type}>
           <OptionButton
             variant="row"
-            className="sg:[@media(max-height:680px)]:py-1.5! sg:[@media(max-height:680px)]:px-2.5! sg:[@media(max-height:680px)]:gap-2! sg:[&_.moving-illustration]:w-[42px] sg:[&_.moving-illustration]:h-9 sg:[&_.moving-illustration]:shrink-0 sg:[&_.cost-icon]:size-4 sg:[&_.cost-icon]:shrink-0"
+            className="sg:[@media(510px<height<=680px)]:py-1.5! sg:[@media(max-height:510px)]:py-1! sg:[@media(max-height:680px)]:px-2.5! sg:[@media(max-height:680px)]:gap-2! sg:[&_.moving-illustration]:w-[42px] sg:[&_.moving-illustration]:h-9 sg:[&_.moving-illustration]:shrink-0 sg:[&_.cost-icon]:size-4 sg:[&_.cost-icon]:shrink-0"
             onClick={choose({ kind: 'scope', value: type })}
             data-key="type"
             data-value={type}

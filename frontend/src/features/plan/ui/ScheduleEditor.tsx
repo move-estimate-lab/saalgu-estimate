@@ -6,6 +6,7 @@ import { useScheduleEditor } from '../hooks/useScheduleEditor';
 import { MoveDateOptions } from './MoveDateOptions';
 import { StoragePeriodField } from './ScheduleFields';
 import { RequestedTimeInput } from './RequestedTimeInput';
+import { scheduleRow } from './schedule-layout';
 import { RideReply } from './RideReply';
 
 type Props = {
@@ -17,8 +18,9 @@ type Props = {
 // Reserve the same space for either tab: two date/time rows and a
 // duration (or its quote). Larger text can grow beyond that minimum.
 const scheduleBody = [
-  'sg:grid sg:min-h-[max(258px,14rem)]',
-  'sg:[@media(max-height:620px)]:min-h-[max(238px,12.75rem)] sg:[@media(max-height:520px)]:min-h-[max(232px,calc(10rem+36px))]!',
+  'sg:grid sg:min-h-[max(266px,14rem)] sg:[@media(min-height:640px)]:min-h-[max(294px,16rem)]',
+  'sg:[@media(520px<height<568px)]:min-h-[max(238px,12.75rem)] sg:[@media(max-height:520px)]:min-h-[max(232px,calc(10rem+36px))]',
+  'sg:@min-[34rem]/schedule:min-h-[144px]!',
   'sg:[&>*]:motion-safe:transition-opacity sg:[&>*]:motion-safe:duration-150 sg:[&>*]:motion-safe:starting:opacity-50',
 ].join(' ');
 
@@ -28,9 +30,10 @@ export function ScheduleEditor({ estimate, surface, onChange }: Props) {
   return (
     <fieldset className="case-field-group sg:m-0 sg:min-w-0 sg:border-0 sg:p-0">
       <legend className="sg:sr-only">이사 일정·보관</legend>
-      <div className="case-field-grid sg:@container/schedule sg:grid sg:gap-3 sg:[@media(max-height:620px)]:gap-1.5 sg:[@media(max-height:520px)]:gap-1!">
+      <div className="case-field-grid sg:@container/schedule sg:grid sg:gap-4 sg:[@media(max-height:639px)]:gap-1.5 sg:[@media(max-height:520px)]:gap-1!">
         <div
           role="group"
+          data-schedule-tabs=""
           aria-label="짐 보관"
           className="sg:flex sg:gap-1 sg:rounded-control sg:bg-paper sg:p-1 sg:[@media(max-height:520px)]:py-0.5"
         >
@@ -43,11 +46,11 @@ export function ScheduleEditor({ estimate, surface, onChange }: Props) {
         </div>
         <div className={scheduleBody}>
           {!timing.storage ? (
-            <div key="same-day" className="sg:grid sg:gap-2">
+            <div key="same-day" className="sg:grid sg:gap-2 sg:[@media(min-height:640px)]:gap-4 sg:[@media(min-height:640px)]:has-[label]:grid-rows-[1fr_auto]">
               <MoveDateOptions estimate={estimate} onDefer={timing.defer} compact={includeVan} />
               {includeVan && (
                 <RequestedTimeInput
-                  layout="beside"
+                  layout="pickup"
                   estimate={estimate}
                   field="pickupTime"
                   onChange={trip.setTime}
@@ -57,7 +60,7 @@ export function ScheduleEditor({ estimate, surface, onChange }: Props) {
           ) : (
             <div
               key="storage"
-              className="case-storage-dates sg:grid sg:min-w-0 sg:content-start sg:[--day-gap:var(--space-3)] sg:gap-(--day-gap) sg:[@media(max-height:620px)]:[--day-gap:6px] sg:[@media(max-height:520px)]:[--day-gap:3px]!"
+              className="case-storage-dates sg:grid sg:min-w-0 sg:content-start sg:@min-[34rem]/schedule:grid-cols-2 sg:@min-[34rem]/schedule:gap-x-4 sg:@min-[34rem]/schedule:[&>:last-child]:col-span-full sg:[--day-gap:var(--space-4)] sg:gap-(--day-gap) sg:[@media(max-height:639px)]:[--day-gap:6px] sg:[@media(max-height:520px)]:[--day-gap:3px]!"
             >
               <StorageDayFields
                 estimate={estimate}
@@ -73,7 +76,7 @@ export function ScheduleEditor({ estimate, surface, onChange }: Props) {
                 onTimeChange={trip.setTime}
               />
               {storage.summary ? (
-                <output className="sg:flex sg:min-h-[46px] sg:items-center sg:gap-2 sg:rounded-control sg:bg-paper sg:px-3 sg:py-1.5 sg:text-note sg:font-label sg:break-keep sg:@max-[16rem]/schedule:px-2 sg:@max-[16rem]/schedule:tracking-tight sg:@max-[16rem]/schedule:[&_svg]:hidden sg:[&_svg]:size-4 sg:[&_svg]:text-accent">
+                <output className="sg:flex sg:min-h-[46px] sg:[@media(min-height:568px)]:my-2 sg:[@media(min-height:568px)]:min-h-[58px] sg:items-center sg:gap-2 sg:rounded-control sg:bg-paper sg:px-3 sg:py-1.5 sg:text-note sg:font-label sg:break-keep sg:@max-[16rem]/schedule:px-2 sg:@max-[16rem]/schedule:tracking-tight sg:@max-[16rem]/schedule:[&_svg]:hidden sg:[&_svg]:size-4 sg:[&_svg]:text-accent">
                   <ActionIcon name="box" />
                   {storage.summary}
                 </output>
@@ -84,7 +87,7 @@ export function ScheduleEditor({ estimate, surface, onChange }: Props) {
           )}
         </div>
         {includeVan && (
-          <div className="sg:grid sg:grid-cols-[auto_minmax(0,1fr)] sg:items-center sg:gap-3 sg:text-note sg:font-label sg:@max-[11.5rem]/schedule:grid-cols-1 sg:@max-[16rem]/schedule:gap-1.5">
+          <div className={scheduleRow}>
             <span aria-hidden="true">트럭 동승</span>
             <RideReply estimate={estimate} mode="schedule" onSelect={trip.setRide} />
           </div>

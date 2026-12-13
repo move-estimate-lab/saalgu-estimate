@@ -12,7 +12,12 @@ import { Button } from '../../shared/ui/Button';
 export function EstimateHeader({ page }: { page: EstimatePageModel }) {
   if (page.caseUrl) return <StaffMasthead listUrl={page.caseUrl} />;
   return (
-    <BrandHeader className="sg:lg:px-8 sg:lg:min-h-[68px]">
+    <BrandHeader
+      className={[
+        'sg:lg:px-8 sg:lg:min-h-[68px]',
+        page.contacting ? 'sg:[@media(max-height:450px)]:min-h-touch! sg:[@media(max-height:450px)]:py-0!' : '',
+      ].join(' ')}
+    >
       <BrandHeader.Identity>
         {page.back && (
           <Button
@@ -87,7 +92,7 @@ export function EstimateHeader({ page }: { page: EstimatePageModel }) {
 }
 
 const pageLayout =
-  'sg:@container/form-page sg:min-w-0 sg:flex-1 sg:px-4 sg:pt-5 sg:[@media(max-height:540px)]:pt-2 sg:has-[>em[data-progress-only]+.review-sheet]:pt-0 sg:pb-8 sg:has-[.storage-estimate_.rough-period[hidden]]:min-h-[var(--storage-reading-height,auto)] sg:data-[step=0]:bg-surface sg:data-[step=0]:px-5';
+  'sg:@container/form-page sg:min-w-0 sg:flex-1 sg:px-4 sg:pt-5 sg:[@media(max-height:540px)]:pt-2 sg:has-[>.contact-sheet]:pt-2 sg:lg:has-[>.contact-sheet]:pt-4 sg:[@media(max-height:450px)]:has-[>.contact-sheet]:pt-0! sg:has-[>em[data-progress-only]+.review-sheet]:pt-0 sg:pb-8 sg:has-[.storage-estimate_.rough-period[hidden]]:min-h-[var(--storage-reading-height,auto)] sg:data-[step=0]:bg-surface sg:data-[step=0]:px-5';
 // A short, editable first answer fits beside the caption. The longer history takes its own row.
 const compactAnswer = [
   'sg:has-[>.answer-turn>[data-answer=edit0]:only-child]:grid',

@@ -50,7 +50,7 @@ function callbackForm(session, conflicts, media) {
       <Button
         type="button"
         variant="secondary"
-        className="callback-review-link sg:mt-3 sg:mb-2 sg:flex sg:w-full sg:items-center sg:gap-2 sg:text-note! sg:[@media(max-height:540px)]:my-1! sg:[@media(max-height:540px)]:min-h-touch! sg:[@media(max-height:540px)]:py-1!"
+        className="callback-review-link sg:mt-3 sg:mb-2 sg:flex sg:w-full sg:items-center sg:gap-2 sg:text-note! sg:[@media(max-height:540px)]:my-1! sg:[@media(max-height:540px)]:min-h-touch! sg:[@media(max-height:540px)]:py-0!"
         data-act="callReview"
       >
         <ContactReviewHeading preparation={data.size ? preparationOverview(data) : undefined} />

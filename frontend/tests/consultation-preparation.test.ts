@@ -188,3 +188,37 @@ it.each(['11~20평', truck])('확인한 건물 규정은 %s 상담에서 운반 
     expect(preparationOverview(payload).tasks.map(t => t.target)).toEqual(revised.tasks.map(t => t.target));
   }
 });
+
+const confirmed: EstimateForm = {
+  size: '11~20평', type: '포장이사', staff: '필요해요', date: '2099-04-22',
+  a0: '예시 출발지', f0: '3', verified0: true, way0: '엘리베이터',
+  a1: '예시 도착지', f1: '4', verified1: true, way1: '엘리베이터',
+  distance: { source: 'manual', km: 15, from: '예시 출발지', to: '예시 도착지' },
+  inventory: [{ name: '의자', description: '사무용의자', count: 3 }],
+  largeItemStatus: '목록이 전부예요', looseItemStatus: '없어요',
+};
+
+it('연락처 안내에는 미정인 쪽만 남고 모두 확인하면 안내가 사라진다', () => {
+  const missing = { ...confirmed, a1: '', pending: true, distance: undefined };
+  expect(preparationOverview(missing).contact).toBe('도착지 주소는 상담 때 확인해요');
+  expect(preparationOverview({ ...confirmed, date: '' }).contact).toBe('이사 날짜는 상담 때 확인해요');
+  expect(preparationOverview(confirmed).contact).toBe('');
+});
+
+it('포장 범위와 짐을 보류하면 이미 입력한 평수는 확인 대상에 포함하지 않는다', () => {
+  const data = { ...confirmed, type: '', inventory: [], inventoryDeferred: true, largeItemStatus: undefined, looseItemStatus: undefined };
+  expect(preparationOverview(data).contact).toBe('이사 방식과 짐은 상담 때 확인해요');
+  expect(preparationOverview({ ...data, size: '' }).contact).toBe('집 크기와 이사 방식은 상담 때 확인해요');
+});
+
+it('긴 상담 메모와 확인한 세탁기 용량을 연락처 요약에 다시 노출하지 않는다', () => {
+  const check0 = '자세한 진입 방법과 관리실 연락에 필요한 긴 메모';
+  const summary = preparationOverview({ ...confirmed, check0 });
+  expect(summary.contact).toBe('건물 운반 조건은 상담 때 확인해요');
+  expect(summary.consultation.join(' ')).toContain(check0);
+  const washer = preparationOverview({
+    ...confirmed, inventory: [{ name: '세탁기', count: 2, sizeOnly: '8kg' }],
+  });
+  expect(washer.contact).toBe('세탁기 종류는 상담 때 확인해요');
+  expect(washer.next.label).toContain('8kg');
+});

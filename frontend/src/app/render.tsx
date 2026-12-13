@@ -83,7 +83,9 @@ function draw(top = true, { restoring = false } = {}) {
   const review = !editorRequestId && !callbackReview && !contacting &&
     !questionFlow.edit && questionFlow.step === stage.review;
   const surface = thread || review ? 'chat' : 'document';
-  const compactCaption = surface === 'chat';
+  // The contact page already has a persistent heading. A second visible
+  // caption above the fields reappears as the keyboard closes.
+  const compactCaption = surface === 'chat' || !!contacting;
   const content = <EstimateQuestions thread={thread} />;
   const host = document.querySelector<HTMLElement>('#app');
   const highlightChanges = questionFlow.step === stage.review && !contacting

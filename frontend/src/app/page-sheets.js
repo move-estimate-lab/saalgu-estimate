@@ -87,6 +87,9 @@ function renderSheet(k) {
     call: [
       'callback sg:[--panel-limit:100dvh] sg:h-[min(640px,92dvh,var(--panel-room))]',
       'sg:[@media(max-height:540px)]:h-(--panel-room)! sg:[@media(max-height:540px)]:[--head-space:4px]!',
+      'sg:[@media(max-height:450px)]:[--panel-edge:4px] sg:[@media(max-height:450px)]:[&>.panel-head]:py-0!',
+      'sg:[@media(max-height:450px)]:pb-[max(4px,env(safe-area-inset-bottom))]! sg:[@media(max-height:450px)]:[&>.panel-footer]:pt-1!',
+      'sg:[@media(max-height:450px)]:[&>.panel-footer_button]:min-h-touch! sg:[@media(max-height:450px)]:[&>.panel-footer_button]:py-1!',
     ].join(' '),
     dial: 'sg:[--panel-limit:100dvh] sg:has-[.dial-summary]:h-[min(408px,var(--panel-room))]',
   };

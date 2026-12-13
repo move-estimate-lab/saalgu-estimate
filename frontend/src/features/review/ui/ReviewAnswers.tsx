@@ -100,8 +100,8 @@ export function ReviewAnswers({ estimate: d, page, children }: {
           {!booking && <ContactLayout className="optional-contact">
             <ContactTimeField data={d} attr="data-field" />
           </ContactLayout>}
-          <details className="contact-conditions sg:group/contact">
-            <DisclosureSummary className="sg:min-w-0 sg:border-y sg:border-divider sg:text-note">
+          <details className="contact-conditions">
+            <DisclosureSummary className="sg:min-w-0 sg:border-y sg:border-divider sg:text-note sg:[@media(max-height:540px)]:py-0!">
               <ContactReviewHeading preparation={booking ? undefined : preparation} />
             </DisclosureSummary>
             {document}

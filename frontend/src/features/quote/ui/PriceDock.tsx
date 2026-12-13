@@ -13,7 +13,7 @@ import { PreviewRecovery, type PreviewState } from './preview-status';
 
 export type PriceDockView =
   | { kind: 'address' | 'packing' | 'helper'; data: EstimateForm & InventoryTarget; quote: Preview | null }
-  | (CompactQuote & { kind: 'schedule' | 'inventory' | 'estimate'; compareRates?: boolean });
+  | (CompactQuote & { kind: 'schedule' | 'inventory' | 'estimate' | 'contact'; compareRates?: boolean });
 
 type DockLabel = { title: string; contents: ReactNode; details?: string[] };
 
@@ -25,6 +25,7 @@ function label(view: PriceDockView, pending: boolean): DockLabel {
       return { title: '다른 방식 비교', contents: <span>다른 방식 비교 ›</span> };
     case 'helper':
       return { title: '운반 비용 계산 기준', contents: <span>운반 비용 계산 기준 ›</span> };
+    case 'contact':
     case 'estimate':
     case 'inventory':
     case 'schedule': {
@@ -77,6 +78,10 @@ const dockLayout = [
   'sg:[@media(max-height:540px)]:data-[layout=inventory]:pt-1.5',
   'sg:[@media(max-height:540px)]:data-[layout=inventory]:pb-[max(6px,env(safe-area-inset-bottom))]',
   'sg:[@media(max-height:540px)]:data-[layout=inventory]:[&_.compact-price_small]:text-[13px]',
+  'sg:[@media(max-height:620px)]:data-[layout=contact]:[&_.compact-price_small]:text-[13px]',
+  'sg:[@media(max-height:450px)]:data-[layout=contact]:[&_.dock-open]:py-0!',
+  'sg:[@media(max-height:450px)]:data-[layout=contact]:[&_.dock-step_button]:min-h-touch! sg:[@media(max-height:450px)]:data-[layout=contact]:[&_.dock-step_button]:py-1!',
+  'sg:[@media(max-height:450px)]:data-[layout=contact]:min-h-14 sg:[@media(max-height:450px)]:data-[layout=contact]:pt-1 sg:[@media(max-height:450px)]:data-[layout=contact]:pb-[max(4px,env(safe-area-inset-bottom))]',
   'sg:[@media(max-height:540px)]:data-[layout=inventory]:[&_.compact-price_small]:leading-4',
 ].join(' ');
 

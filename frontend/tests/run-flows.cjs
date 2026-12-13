@@ -14,6 +14,7 @@ const hybrid = [
   'estimate-switch',
   'size-history',
   'account-contact-session',
+  'contact-viewport',
   'chat-answer-edit',
   'chat-address-entry',
   'address-dialog-layout',

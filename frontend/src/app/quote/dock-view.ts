@@ -27,7 +27,7 @@ export function currentDockView(quote: ReturnType<typeof estimate> | null): Pric
     scheduleOptions(d, { editing: !!questionFlow.edit, vanSchedule: onVanStep('schedule'), storageLabel: '' }).inlineDate;
   const inventory = turn === 'cargo' || (!turn && (questionFlow.step === stage.packingInventory || onVanStep('cargo')));
   return {
-    kind: schedule ? 'schedule' : inventory ? 'inventory' : 'estimate',
+    kind: schedule ? 'schedule' : inventory ? 'inventory' : questionFlow.contacting ? 'contact' : 'estimate',
     data: d,
     compareRates: questionFlow.step === stage.review && deferredScope(d),
     quote: quote || estimate(d),

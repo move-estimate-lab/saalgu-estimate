@@ -5,9 +5,10 @@ import type { EstimateCheck } from '../../entities/estimate/services/follow-up';
 import { missingSpecification } from '../../entities/inventory/model/missing-specification';
 import { preparationHelp, itemTip, workTip } from '../../entities/estimate/model/preparation-help';
 import { stopPrompts } from '../../entities/address/model/stop-prompts';
+import { consultationPreview } from './services/contact-summary';
 import { followUpSummary } from './services/customer-questions';
 
-type Guidance = { rank: number; short?: string; topic?: string; cue?: string; hint?: string };
+type Guidance = { rank: number; short?: string; topic?: string; discussion?: string; cue?: string; hint?: string };
 
 // One short cue for the next useful action, with more detail available on demand.
 // Use the missing fact, not the edit command: one panel can answer several questions.
@@ -29,6 +30,7 @@ function guidance(estimate: EstimateForm, row: EstimateCheck, target: string): G
         rank: 1,
         short: item.sizeOnly ? item.name + ' 종류' : missingSpecification(item),
         topic: item.name,
+        discussion: item.name + (item.sizeOnly ? ' 종류' : item.description ? ' 규격' : ' 정보'),
         cue: tip.cue,
         hint: tip.body,
       };
@@ -48,7 +50,10 @@ function guidance(estimate: EstimateForm, row: EstimateCheck, target: string): G
       };
     case 'address':
     case 'street':
-      return { rank: 2, topic: '주소', cue: '도로명이나 건물명 검색' };
+      return {
+        rank: 2, topic: '주소', cue: '도로명이나 건물명 검색',
+        discussion: names[row.stop] + (row.code === 'address' ? ' 주소' : ' 상세 주소'),
+      };
     case 'date':
     case 'deliveryDate':
       return hasStorage(estimate)
@@ -84,8 +89,8 @@ function guidance(estimate: EstimateForm, row: EstimateCheck, target: string): G
 export function preparationOverview(estimate: EstimateForm) {
   const { actions, consultation, handoff } = followUpSummary(estimate);
   const tasks = actions.map(({ label, target, row }) => {
-    const { rank, hint = '', cue, short = label, topic = short } = guidance(estimate, row, target);
-    return { label, target, rank, hint, short, topic, cue, subject: row.code };
+    const { rank, hint = '', cue, short = label, topic = short, discussion = short } = guidance(estimate, row, target);
+    return { label, target, rank, hint, short, topic, discussion, cue, subject: row.code };
   }).sort((left, right) => left.rank - right.rank);
   const seen = new Set<string>();
   for (const task of tasks) {
@@ -104,8 +109,7 @@ export function preparationOverview(estimate: EstimateForm) {
     count: tasks.length,
     next,
     remaining: other,
-    decision: handoff.restriction,
-    contact: handoff.method || topics.slice(0, 2).join('·') || consultation[0] || '',
+    ...consultationPreview({ tasks, handoff }),
   };
 }
 

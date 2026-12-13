@@ -1,6 +1,6 @@
 import { pinnedHeading } from '../../shared/ui/pinned-region';
 import { fullyInView, isSideDock, visibleBounds } from '../../features/shell/controller/reading-position';
-import { revealInput } from './contact-focus';
+import { observeContactKeyboard, revealInput } from './contact-focus';
 import { revealDialogField } from '../../features/shell/controller/dialog-field';
 import { scheduleStepHint } from './dock';
 import { navigationState } from '../../features/navigation/model/interaction';
@@ -22,7 +22,11 @@ function fitDock(dock) {
   // The return action lives in this dock while reading older answers.
   // Keep it reachable if there is still room for the prompt and a touch target.
   const canReturn = room >= 108 && document.querySelector('#chat-past');
-  const inline = isSideDock(dock) || (dock.offsetHeight > height / 4 && !fits && !canReturn);
+  // A short price bar can still cover the phone field as the keyboard opens.
+  // Let the bar scroll with the page until the contact fields fit together.
+  const contactFields = dock.dataset.layout === 'contact' && document.querySelector<HTMLElement>('.contact-sheet .people');
+  const inline = isSideDock(dock) || (contactFields && contactFields.offsetHeight > room) ||
+    (dock.offsetHeight > height / 4 && !fits && !canReturn);
   dock.classList.toggle('flow-dock', inline);
   document.documentElement.style.setProperty('--bottom-bar', (inline ? 0 : dock.offsetHeight) + 'px');
 }
@@ -176,6 +180,7 @@ function observeNavigation() {
     passive: true,
   });
   syncViewport();
+  observeContactKeyboard();
   window.addEventListener('scroll', scheduleStepHint, {
     passive: true,
   });

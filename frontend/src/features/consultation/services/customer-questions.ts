@@ -104,13 +104,15 @@ export function followUpSummary(data: EstimateForm) {
     outstanding.some((row) => row.code === 'transport' && row.stop === stop),
   );
   const restricted = transport.filter((stop) => liftRestrictionLabel(data, stop));
-  const decision = (restricted.length ? restricted : transport).map((stop) => names[stop]).join('·');
+  const pending = restricted.length ? restricted : transport;
+  const decision = pending.length === 2 ? '양쪽' : pending.length ? names[pending[0]] : '';
   return {
     preparation: [...targets.keys()],
     targets,
     actions,
     consultation,
     handoff: {
+      subject: outstanding[0]?.code ?? manual[0]?.code,
       method: decision && decision + ' 운반 방법',
       restriction: restricted.length ? decision + ' 운반' : '',
     },

@@ -1,0 +1,6 @@
+{
+  "contact": ["name", "phone", "contactTime", "verification", "demoVerified", "consents"],
+  "envelope": ["bookingAmount", "call", "simulation", "photoConsent", "photos", "time"],
+  "statuses": ["대기", "상담 중", "완료"],
+  "summaryPlan": ["type", "size", "storagePacking", "helpers0", "helpers1"]
+}

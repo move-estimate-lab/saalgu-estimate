@@ -1,0 +1,14 @@
+/* A 22px control aligns to the first 22px line, including wrapped labels. */
+:is(#app, dialog, #quoteTools) label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--touch-target);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 11px 0;
+  line-height: 22px;
+  font-size: var(--body-size);
+  cursor: pointer;
+  word-break: keep-all;
+}

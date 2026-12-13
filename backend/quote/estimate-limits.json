@@ -1,0 +1,13 @@
+{
+  "text": 2000,
+  "request": 500,
+  "pickupTime": 60,
+  "deliveryTime": 60,
+  "inventory": {
+    "maxItems": 2000,
+    "minCount": 1,
+    "maxCount": 199,
+    "name": 160,
+    "detail": 500
+  }
+}

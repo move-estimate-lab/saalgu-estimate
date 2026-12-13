@@ -1,0 +1,163 @@
+const {continueCarryDetails} = require('./carry-steps.cjs');
+const {openManualFloor} = require('./manual-floor.cjs');
+const {addCargo} = require('./add-cargo.cjs');
+// Run against an isolated demo server with synthetic data only.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const pw = require(process.env.PW || 'playwright');
+const { ORIGIN, STAFF_KEY, CHROME, WK, SHOTS, PHOTO } = process.env;
+assert(ORIGIN && STAFF_KEY);
+(async () => {
+  const browser = await (WK ? pw.webkit : pw.chromium).launch({ executablePath: WK || CHROME });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', hasTouch: true });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => (new URL(route.request().url()).origin === ORIGIN ||
+    route.request().url().startsWith('blob:' + ORIGIN + '/')) ? route.continue() : route.abort());
+  const el = q => page.locator(q).first();
+  const click = q => el(q).click();
+  const act = key => click('[data-act=' + key + ']:visible');
+  const shot = async (q, name) => {
+    if (SHOTS) await el(q).screenshot({ path: SHOTS + '/' + name + '.png' });
+  };
+  try {
+    await page.goto(ORIGIN);
+    await click('.truck');
+    await el('[data-act=manualAddress]').tap();
+        await el('#manual').fill('마포구청');
+    await click('[data-act=useManual]');
+      await act('continueVanAddress');
+    await act('pending');
+    await click('[data-act=vanOption][data-value=together]');
+    await openManualFloor(page);
+    await el('#floorValue').fill('2');
+    await act('showCarry');
+    await act('stairsOnly');
+    await continueCarryDetails(page);
+    await addCargo(page,'책상');
+    if (PHOTO) {
+      await click('.cargo-picker .photo-access > summary');
+      await el('.cargo-picker [data-photo-input]').setInputFiles(PHOTO);
+      await el('[data-tool=removePhoto]').waitFor({state:'attached', timeout:30000});
+      while (await page.locator('.item-row').count() > 1) await page.locator('[data-tool=deleteItem]').last().click();
+      await el('[data-cargo-draft]').fill('폭 120cm, 다리 분리 완료');
+    }
+    await act('cargoDone');
+    await click('#dateValue');
+    const day = page.locator('[data-tool=day]:enabled').last();
+    const date = await day.getAttribute('data-value');
+    await day.click();
+    await page.getByText('이 날짜로 선택').click();
+    assert((await el('.review-sheet').innerText()).includes('용달 · 함께 운반'));
+    await shot('.review-sheet', 'customer');
+    await act('contactSection');
+    await el('[data-person=name]').fill('가상 고객');
+    await el('[data-person=phone]').fill('01000000000');
+    await click('.contact-sheet .requests > summary');
+    const memo = '출발과 도착 모두 제가 1명 돕습니다.';
+    await el('[data-field=requestNote]').fill(memo);
+    if (PHOTO) await el('[data-photo-consent]').check();
+    await el('[data-required]').check();
+    await act('next');
+    const id = await el('.receipt-id span').innerText();
+    const label = '용달 · 함께 운반';
+    assert((await el('.receipt-sheet').innerText()).includes(label));
+    const info = el('.receipt-info summary');
+    assert.equal((await el('.receipt-sheet').innerText()).split('두 곳 모두').length - 1, 0);
+    await info.click();
+    assert(await page.locator('.receipt-sheet > .estimate-card').isHidden());
+    assert.equal((await el('.receipt-sheet').innerText()).split('두 곳 모두').length - 1, 0);
+    await info.click();
+    assert(await page.locator('.receipt-sheet > .estimate-card').isVisible());
+    await page.goto(ORIGIN + '/?staff#' + fs.readFileSync(STAFF_KEY, 'utf8').trim());
+    const row = page.locator('.staff-row').filter({ hasText: id });
+    assert.equal(await row.locator('b').innerText(), label);
+    await row.click();
+    const brief = await el('.review-sheet').innerText();
+    for (const value of ['용달', '책상', '1개', '주소 미정', '2층', '계단']) assert(brief.includes(value), value);
+    assert((await page.locator('.case-sidebar').innerText()).includes(memo));
+    assert.equal(await page.locator('.review-sheet .check-later,.review-sheet .review-answers-heading').count(),0);
+    assert.equal(await page.getByText('신청 관리',{exact:true}).count(),0);
+    await shot('.review-sheet','staff-initial');
+    assert.equal(await page.getByRole('group',{name:'견적서 선택'}).count(),0);
+    const status = page.getByRole('group',{name:'상담 상태'});
+    await status.getByRole('button',{name:'상담 중'}).click();
+    await page.waitForFunction(()=>document.querySelector('.staff-status [aria-pressed=true]').textContent==='상담 중');
+    if (PHOTO) {
+      await page.getByText(/첨부 사진 [0-9]+장/).click();
+      await el('.staff-photo').evaluate(img => img.decode());
+    }
+    const editUrl=page.url();
+    const editSection = label => page.getByRole('button',{name:label+' 수정',exact:true}).click();
+    assert.equal(await page.getByRole('button',{name:'견적 수정',exact:true}).count(),0);
+    const panel = page.locator('.case-edit-panel[open]');
+    const complete = async name => {
+      await panel.getByRole('button',{name,exact:true}).click();
+      await panel.waitFor({state:'hidden'});
+    };
+    await editSection('출발지');
+    await panel.getByLabel('상세주소',{exact:true}).fill('101동 502호');
+    await complete('출발지 저장');
+    await editSection('출발지 층수');
+    await panel.getByLabel('층수',{exact:true}).fill('3');
+    await complete('층수 저장');
+    await editSection('도착지');
+    await panel.getByRole('button',{name:'직접 입력'}).click();
+    await panel.getByLabel('도로명주소 또는 동네',{exact:true}).fill('서울 연희동');
+    await panel.getByLabel('상세주소',{exact:true}).fill('703호');
+    await complete('도착지 저장');
+    await editSection('도착지 층수');
+    assert.equal(await panel.getByLabel('층수',{exact:true}).inputValue(),'7');
+    await panel.getByRole('button',{name:'닫기',exact:true}).click();await panel.waitFor({state:'hidden'});
+    await editSection('짐 목록');
+    await addCargo(page,'냉장고');
+    await panel.getByLabel('냉장고 수량',{exact:true}).fill('2');
+    await complete('짐 목록 저장');
+    await editSection('요청·통화 메모');
+    await panel.getByLabel('통화 메모',{exact:true}).fill('가구 위치 확인');
+    await page.route('**/api/answer', route=>route.fulfill({status:503}), {times:1});
+    await panel.getByRole('button',{name:'메모 저장',exact:true}).click();
+    await panel.getByRole('alert').waitFor();
+    assert.equal(await panel.getByLabel('통화 메모',{exact:true}).inputValue(),'가구 위치 확인');
+    await complete('메모 저장');
+    const updated = await (await page.request.post(ORIGIN+'/api/staff',{headers:{Origin:ORIGIN},
+      data:{id:new URL(page.url()).searchParams.get('edit') || new URL(page.url()).searchParams.get('case'),key:fs.readFileSync(STAFF_KEY,'utf8').trim()}})).json();
+    assert.equal(updated.f0,'2');
+    assert.equal(updated.consultation.changes.f0,'3');
+    assert.equal(updated.consultation.changes.block0,'101동');
+    assert.equal(updated.consultation.changes.a1,'서울 연희동');
+    assert.equal(updated.consultation.changes.detail1,'703호');
+    assert.equal(updated.consultation.changes.detail0,'502호');
+    assert.equal(updated.consultation.changes.inventory.find(i=>i.name==='냉장고').count,2);
+    await page.locator('.case-versions a[aria-current=page]').filter({hasText:'상담 후'}).waitFor();
+    const after = await el('.review-sheet').innerText();
+    for (const value of ['3층','101동','502호','냉장고','2개']) assert(after.includes(value),value);
+    await page.getByRole('link',{name:'상담 전',exact:true}).click();
+    const original = await el('.review-sheet').innerText();
+    assert(original.includes('2층') && !original.includes('냉장고'));
+    assert.equal(await page.getByRole('button',{name:'상담 후 견적 저장'}).count(),0);
+    await editSection('출발지 층수');
+    assert.equal(await panel.getByLabel('층수',{exact:true}).inputValue(),'3');
+    await panel.getByLabel('층수',{exact:true}).fill('8');
+    await panel.getByRole('button',{name:'닫기',exact:true}).click();
+    await panel.waitFor({state:'hidden'});
+    await page.locator('.case-versions a[aria-current=page]').filter({hasText:'상담 전'}).waitFor();
+    assert.equal(await el('.review-sheet').innerText(), original);
+    await page.getByRole('link',{name:'상담 후',exact:true}).click();
+    await page.reload();
+    await page.locator('.case-versions a[aria-current=page]').filter({hasText:'상담 후'}).waitFor();
+    assert.equal(await el('.review-sheet').innerText(),after);
+    assert.equal(await status.getByRole('button',{name:'상담 중'}).getAttribute('aria-pressed'),'true');
+    assert(!await el('[data-tool=remove]').isVisible());
+    for (const width of [320,390,1080]) {
+      await page.setViewportSize({width,height:800});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await shot('.review-sheet','staff-case-'+width);
+    }
+    assert.deepEqual(errors, []);
+    console.log('PASS receipt, staff shared estimate, answer retry, price recalculation, persistence and original answers');
+  } finally {
+    await browser.close();
+  }
+})();

@@ -1,0 +1,150 @@
+/* Native print pagination and offscreen surfaces shared by the image/PDF capture adapters. */
+.estimate-print {
+  display: none;
+}
+.export-pdf-sheet,
+.export-image {
+  position: absolute;
+  inset-inline-start: -10000px;
+  top: 0;
+  box-sizing: border-box;
+  background: var(--on-primary);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.export-pdf-sheet {
+  width: 600px;
+  padding: 4px;
+}
+.export-image {
+  width: 470px;
+  padding: 24px 28px;
+  border-top: 4px solid var(--fruit);
+}
+@media print {
+  @page estimate {
+    size: A4 portrait;
+    margin: 18mm 20mm 20mm;
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      color: #555;
+      font: 9pt sans-serif;
+      vertical-align: middle;
+    }
+  }
+  html:has(.estimate-print),
+  body:has(> .estimate-print) {
+    height: auto !important;
+    overflow: visible !important;
+    background: white;
+    position: static !important;
+  }
+  body:has(> .estimate-print) > :not(.estimate-print),
+  body:has(> .estimate-print) dialog::backdrop {
+    display: none !important;
+  }
+  body > .estimate-print {
+    display: block;
+    page: estimate;
+    font-size: 13pt;
+    line-height: 1.65;
+    color: var(--ink);
+    --rail-width: 8mm;
+    --row-centre: 4.8mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .estimate-print h2 {
+    margin: 0 0 8mm;
+    font-size: 26pt;
+    line-height: 1.2;
+    break-after: avoid;
+  }
+  .estimate-print .review-route {
+    margin: 10mm 0 0;
+  }
+  .estimate-print .stop {
+    padding: 1.4mm 0 7mm var(--rail-width);
+  }
+  .estimate-print p,
+  .estimate-print td,
+  .estimate-print dd {
+    font-size: 13pt;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .estimate-print .export-group {
+    margin-top: 5mm;
+    padding: 6mm 0 0;
+  }
+  .estimate-print h3 {
+    color: var(--ink);
+    font-size: 14pt;
+    margin: 0 0 2mm;
+    break-after: avoid;
+  }
+  .estimate-print .export-cargo {
+    padding: 0;
+    border: 0;
+  }
+  .estimate-print .export-cargo thead {
+    display: table-header-group;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .estimate-print .export-cargo th {
+    border-top: 1px solid var(--line);
+    padding: 5mm 0 1.5mm;
+  }
+  .estimate-print .export-cargo td {
+    line-height: 1.4;
+    padding: 0.8mm 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .estimate-print .export-cargo tr {
+    break-inside: avoid;
+  }
+  .estimate-print .export-cargo tr:nth-last-child(2) {
+    break-after: avoid;
+  }
+  .estimate-print .export-amount {
+    font-size: 18pt;
+    break-after: avoid;
+  }
+  .estimate-print .export-row {
+    grid-template-columns: 30mm minmax(0, 1fr);
+    break-inside: avoid;
+  }
+}
+@media print {
+  .estimate-print .cargo-columns th {
+    font-size: 11pt;
+  }
+  .estimate-print .cargo-name,
+  .estimate-print .cargo-spec {
+    line-height: inherit;
+  }
+  .estimate-print .cargo-remark {
+    line-height: 1.45;
+  }
+}
+@media print {
+  .estimate-print .review-stop-row {
+    grid-template-columns: 22mm minmax(0, 1fr);
+    gap: 3mm;
+    padding-block: 1.3mm;
+  }
+}
+@media print {
+  .estimate-print .review-stop-address {
+    padding: 0 0 1.2mm;
+  }
+  .estimate-print .review-stop-caption > b {
+    font-size: 11pt;
+  }
+  .estimate-print .review-stop-address {
+    font-size: 16pt;
+    margin-top: 1.4mm;
+  }
+}

@@ -1,0 +1,44 @@
+@import 'tailwindcss/theme.css' prefix(sg);
+@theme inline prefix(sg) {
+  --spacing: var(--space-1);
+  --spacing-touch: var(--touch-target);
+  --radius-control: var(--control-radius);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-surface: var(--on-primary);
+  --color-peach: var(--peach);
+  --color-accent: var(--accent-label);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --color-canvas: var(--canvas);
+  --color-action: var(--action-fill);
+  --color-on-action: var(--on-primary);
+  --color-disabled-action: var(--primary);
+  --color-divider: var(--line);
+  --color-field: var(--field-line);
+  --font-weight-action: var(--weight-action);
+  --font-weight-label: var(--weight-label);
+  --color-focus: var(--field-focus);
+  --color-error: var(--field-error);
+  --text-base: var(--body-size);
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px var(--line);
+  --text-note: var(--note-size);
+}
+
+/* Opt-in panel containers. React to the space left after the keyboard,
+   heading and actions rather than the dimensions of the device. */
+@custom-variant inline-close {
+  @container paired (max-height: 152px) { @slot; }
+}
+@custom-variant compact-fields {
+  @container fields (max-height: 108px) { @slot; }
+}

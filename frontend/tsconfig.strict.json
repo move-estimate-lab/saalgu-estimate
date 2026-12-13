@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "src/app/ui/EstimatePage.tsx",
+    "src/features/inventory/ui/InventoryRow.tsx",
+    "src/shared/ui/DockAction.tsx",
+    "src/features/plan/ui/PackingField.tsx",
+    "src/shared/ui/*.tsx",
+    "src/shared/model/*.ts",
+    "src/shared/select/mount.tsx",
+    "src/shared/api/request.ts",
+    "src/entities/**/*.ts",
+    "src/features/estimate/model/form.ts",
+    "src/features/inventory/model/*.ts",
+    "src/features/*/api/*.ts",
+    "src/features/*/contracts/*.ts",
+    "src/features/*/adapter/*.ts",
+    "src/features/*/hooks/*.ts",
+    "src/features/*/query/*.ts",
+    "src/features/*/services/*.ts",
+    "node_modules/@move-estimate-lab/quote-domain/quote/*.mjs"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "estimate": {
+    "scope": ["size", "type"],
+    "size": ["size"],
+    "kitchen": ["type", "staff", "storagePacking", "storageKitchen"],
+    "packingCost": ["type", "size", "staff", "storagePacking", "storageKitchen", "inventory", "looseBreakdown", "looseBoxCount"],
+    "storageScope": ["type", "storagePacking"],
+    "legacyStorage": ["type", "legacyStorage"],
+    "date": ["date", "dateDeferred", "period", "type"],
+    "deliveryDate": ["date", "pickupDate", "pickupDeferred", "storagePeriod", "type"],
+    "dispatch": ["date", "pickupTime", "deliveryTime", "type", "size"],
+    "ride": ["rideRequested", "rideDeferred", "size", "type"],
+    "rideAvailability": ["rideRequested", "date", "pickupTime", "a0", "a1", "size", "type"],
+    "distance": ["a0", "a1", "distance", "region0", "region1", "originPending", "pending"],
+    "inventory": ["inventory", "inventoryDeferred", "largeItemStatus", "cargo"],
+    "largeItems": ["inventory", "inventoryDeferred", "largeItemStatus", "cargo"],
+    "workCost": ["inventory", "type", "storagePacking"],
+    "installation": ["inventory", "type", "storagePacking"],
+    "looseItems": ["looseItemStatus", "looseBoxCount", "looseBreakdown"],
+    "boxCount": ["looseItemStatus", "looseBoxCount", "looseBreakdown"],
+    "packedCount": ["looseItemStatus", "looseBreakdown"],
+    "plannedCount": ["looseItemStatus", "looseBreakdown"],
+    "volumeReview": ["looseItemStatus", "looseBreakdown"],
+    "labor": ["helpers0", "helpers1", "type", "inventory", "a0", "a1", "f0", "f1", "way0", "way1"],
+    "helpCost": ["helpers0", "helpers1", "type", "inventory", "a0", "a1", "f0", "f1", "way0", "way1"],
+    "requests": ["requests", "requestNote"]
+  },
+  "item": {
+    "spec": {"match": "specification"},
+    "handling": {"match": "row", "previousList": "separate"},
+    "work": {"match": "row", "also": ["type", "storagePacking"]},
+    "workNeeded": {"match": "row", "also": ["type", "storagePacking"]}
+  },
+  "stop": {
+    "address": ["a", "block", "site", "region", "verified"],
+    "street": ["a", "site", "region", "verified"],
+    "block": ["a", "site", "block", "blockUnknown"],
+    "directoryAddress": ["a", "site", "block", "verified"],
+    "manualAddress": ["a", "site", "block", "verified"],
+    "handoff": ["a", "site", "handoff"],
+    "floor": ["a", "site", "block", "f", "detail", "skip"],
+    "transport": ["a", "site", "block", "f", "way", "lift", "use", "check", "n"],
+    "equipmentAccess": ["a", "site", "block", "f", "way", "check", "n"],
+    "stairs": ["a", "site", "block", "f", "way", "check", "n"],
+    "building": ["a", "site", "block", "f", "way", "lift", "use", "check", "n"],
+    "helpers": ["a", "helpers", "n"],
+    "helperCount": ["a", "helpers", "n"]
+  }
+}

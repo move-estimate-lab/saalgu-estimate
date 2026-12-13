@@ -1,0 +1,21 @@
+html:has(#app [data-fold-motion]) {overflow-anchor:none}
+
+/* Only the moving edge clips content. The header and footer stay outside it. */
+[data-fold-motion] {
+  box-sizing: border-box;
+  overflow: clip;
+  overflow-anchor: none;
+}
+details[data-fold-motion=closing]::details-content {
+  content-visibility: visible;
+  pointer-events: none;
+  interactivity: inert;
+}
+[data-fold-motion=closing] [data-fold-exit][hidden] {
+  display: block;
+  pointer-events: none;
+  interactivity: inert;
+}
+
+details[data-fold-motion] > summary,
+details[data-fold-motion]::details-content { flex-shrink:0 }

@@ -1,0 +1,20 @@
+/* Inset the option-list ring inside its scrollport and leave space around main actions. */
+#app main, .quote-dock { --key-offset: 3px; }
+dialog, #app .staff-workspace {
+  --key-color: var(--accent-label);
+  --key-offset: 2px;
+}
+#app main .van-options { --key-offset: 2px; }
+#choiceSheet {
+  --key-color: var(--field-focus);
+  --key-offset: -2px;
+}
+
+:where(button, summary):focus-visible {
+  outline: 2px solid var(--key-color, var(--field-ink));
+  outline-offset: var(--key-offset, 2px);
+}
+
+@media (forced-colors: active) {
+  :where(button, summary):focus-visible { outline-color: Highlight; }
+}

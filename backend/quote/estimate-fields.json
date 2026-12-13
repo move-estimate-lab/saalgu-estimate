@@ -1,0 +1,141 @@
+{
+  "trim": ["cargo"],
+  "stopChoices": {
+    "helpers": ["없음", "가능(인원 미정)", "1명", "2명 이상", "미정"]
+  },
+  "plan": {
+    "text": {
+      "size": ["dial", "preview"],
+      "type": ["dial", "preview"],
+      "staff": ["dial", "preview"],
+      "serviceSource": [],
+      "storagePacking": ["dial", "preview"],
+      "storageKitchen": ["dial", "preview"],
+      "storagePeriod": ["dial", "preview"],
+      "date": ["dial", "preview"],
+      "period": ["dial", "preview"],
+      "pickupDate": ["dial", "preview"],
+      "pickupTime": ["dial", "presence"],
+      "deliveryTime": ["dial", "presence"],
+      "largeItemStatus": ["dial", "preview"],
+      "looseItemStatus": ["dial", "preview"],
+      "cargo": ["dial"],
+      "requestNote": ["dial"]
+    },
+    "positiveInteger": {
+      "looseBoxCount": ["dial", "preview"]
+    },
+    "flag": {
+      "pending": ["dial", "preview"],
+      "originPending": ["dial", "preview"],
+      "dateDeferred": ["dial"],
+      "pickupDeferred": ["dial", "worker"],
+      "rideRequested": ["dial", "preview"],
+      "rideDeferred": ["dial", "preview"],
+      "inventoryDeferred": ["dial"],
+      "later": ["dial"],
+      "legacyStorage": []
+    },
+    "object": {
+      "distance": ["dial", "preview"],
+      "looseBreakdown": ["dial", "worker"]
+    },
+    "list": {
+      "requests": ["dial"],
+      "inventory": ["dial", "preview"]
+    }
+  },
+  "stop": {
+    "text": {
+      "a": ["dial", "preview", "vehicle"],
+      "block": ["dial", "vehicle"],
+      "detail": ["dial", "vehicle"],
+      "f": ["dial", "preview"],
+      "floorSource": [],
+      "way": ["dial", "preview"],
+      "helpers": ["dial", "preview"],
+      "handoff": ["dial", "vehicle"],
+      "n": ["dial", "presence"],
+      "lift": ["dial", "worker"],
+      "use": ["dial", "preview"],
+      "source": [],
+      "recordAsOf": [],
+      "check": ["dial"]
+    },
+    "flag": {
+      "region": ["dial", "preview", "vehicle"],
+      "blockUnknown": ["dial", "vehicle"],
+      "skip": ["dial"],
+      "verified": ["dial", "vehicle"],
+      "equipmentOnly": [],
+      "ready": [],
+      "floorOK": [],
+      "addressOK": []
+    },
+    "object": {
+      "site": ["dial", "vehicle"],
+      "levelInfo": [],
+      "evidence": []
+    }
+  },
+  "nested": {
+    "looseBreakdown": {
+      "packed": ["dial", "worker"],
+      "toPack": ["dial", "worker"],
+      "wardrobe": ["dial", "worker"],
+      "shelves": ["dial", "worker"],
+      "kitchen": ["dial", "worker"],
+      "bedding": ["dial", "worker"],
+      "drawers": ["dial", "worker"]
+    },
+    "distance": {
+      "from": ["dial", "preview"],
+      "to": ["dial", "preview"],
+      "km": ["dial", "preview"],
+      "regional": ["dial", "preview"],
+      "source": ["dial", "preview"]
+    },
+    "site": {
+      "id": [],
+      "name": ["dial"],
+      "source": ["dial"],
+      "multi": []
+    },
+    "levelInfo": {
+      "kind": [],
+      "level": []
+    },
+    "evidence": {
+      "lift": [],
+      "use": [],
+      "way": []
+    }
+  },
+  "item": {
+    "required": {
+      "name": ["dial", "preview", "spec"],
+      "count": ["dial", "preview"]
+    },
+    "text": {
+      "description": ["dial", "preview", "spec"],
+      "source": [],
+      "sizeOnly": ["dial", "spec"]
+    },
+    "flag": {
+      "specUnknown": ["dial", "spec"],
+      "sizeUnspecified": ["dial", "preview", "spec"],
+      "selfDisassembly": ["dial", "preview"],
+      "disassemble": ["dial", "preview"],
+      "install": ["dial", "preview"]
+    },
+    "answer": {
+      "workStatus": ["dial", "preview"],
+      "disassemblyStatus": ["dial", "preview"],
+      "installationStatus": ["dial", "preview"]
+    }
+  },
+  "work": {
+    "answers": ["none", "unsure"],
+    "exclusive": [["workStatus", "selfDisassembly", "disassemble", "disassemblyStatus"], ["workStatus", "install", "installationStatus"]]
+  }
+}

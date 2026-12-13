@@ -1,0 +1,155 @@
+import { expect, it } from 'vitest';
+import { transportQuestion } from '../src/features/address/services/transport-question';
+import { prepareIntake } from '../src/features/consultation/adapter/intake';
+import type { EstimateForm } from '../src/entities/estimate/model/form';
+import { caseEstimateCard } from '../src/features/staff/adapter/active-record';
+import { stopAnswers } from '../src/entities/address/services/answers';
+import { reviewStops } from '../src/entities/estimate/adapter/stops';
+import { preparationOverview } from '../src/features/consultation/preparation';
+import { canCheckLift } from '../src/entities/address/model/lift-access';
+import {
+  dialConditions,
+  prepareEstimate,
+  replaceStreet,
+} from '@move-estimate-lab/quote-domain/estimate-record';
+import { itemCatalog, truck, helpAvailable } from '@move-estimate-lab/quote-domain';
+import { followUpSummary } from '../src/features/consultation/services/customer-questions';
+import { followUpChecklist } from '../src/features/staff/services/follow-up-checklist';
+import { missingSpecification } from '../src/entities/inventory/model/missing-specification';
+
+const trip = {
+  size: truck,
+  type: '일반이사',
+  a0: '서울 마포구',
+  a1: '서울 중구',
+  way0: '계단',
+  way1: '상담 후 결정',
+  f0: '2',
+  f1: '5',
+  helpers0: helpAvailable,
+  helpers1: '1명',
+};
+
+it('only suggests checking building access while the relevant stop is undecided', () => {
+  expect(followUpSummary(trip).preparation).toContain('도착지 건물 운반 규정');
+  expect(followUpSummary(trip).consultation).toContain('도착지 운반 방법');
+  for (const change of [
+    { way1: '엘리베이터' },
+    { lift1: '없어요' },
+    { use1: '불가능해요' },
+    { pending: true },
+    { f1: '1' },
+    { type: '단순 운송' },
+  ]) {
+    expect(followUpSummary({ ...trip, ...change }).preparation).not.toContain('도착지 건물 운반 규정');
+  }
+});
+
+it('keeps a building restriction separate from equipment choice, price assumptions and the other address', () => {
+  const data: EstimateForm = { ...trip, way0: '상담 후 결정' };
+  const hints = (form: EstimateForm) =>
+    preparationOverview(form).tasks.filter(({ hint }) => hint.includes('관리사무소'));
+  expect(hints(data).map((t) => t.target)).toEqual(['transport0']);
+  expect(caseEstimateCard(data).document.route.stops[0].transport?.value).toBe('미정');
+  expect(reviewStops(data).stops[0].transport?.value).toBe('상담 후 결정');
+  expect(stopAnswers.transport(data, 0, { restriction: 'restricted' })).toBe(true);
+  expect(data).toMatchObject({
+    way0: '상담 후 결정',
+    lift0: '있어요',
+    use0: '불가능해요',
+    a1: trip.a1,
+    way1: trip.way1,
+  });
+  expect(hints(data).map((t) => t.target)).toEqual(['transport1']);
+  expect(reviewStops(data).stops[0].facts).toContainEqual({ label: '엘리베이터', value: '이삿짐 운반 불가' });
+  const { payload } = prepareIntake(data, {
+    call: true,
+    pictures: [],
+    attach: false,
+    time: '2030-01-01T12:00:00Z',
+  });
+  expect(dialConditions(data)).toMatchObject({ lift0: '있어요', use0: '불가능해요', way0: '상담 후 결정' });
+  expect(followUpSummary(payload).preparation).not.toContain('출발지 건물 운반 규정');
+  expect(followUpChecklist(payload, []).groups.flatMap((row) => row.items)).toContain('출발지 운반 방법');
+  expect(prepareEstimate({ ...data, way0: '엘리베이터' }).way0).toBeUndefined();
+  expect(transportQuestion(data, 0).cards.find(row => row.method === '엘리베이터')?.price).toBe('추가금 없음');
+  expect(data.use0).toBe('불가능해요');
+  const copy = { ...data };
+  stopAnswers.transport(copy, 0, '엘리베이터');
+  expect(copy.way0).toBe('엘리베이터');
+  expect(copy.use0).toBeUndefined();
+  expect(data.evidence0).toMatchObject({ lift: 'customer', use: 'customer' });
+  stopAnswers.transport(data, 1, { restriction: 'absent' });
+  expect(data.lift1).toBe('없어요');
+  expect(canCheckLift(data, 1)).toBe(false);
+  replaceStreet(data, 0, '서울 예시로 100');
+  expect(data.use0).toBeUndefined();
+  expect(data.lift0).toBeUndefined();
+  expect(data.lift1).toBe('없어요');
+  expect(data.way1).toBe('상담 후 결정');
+});
+
+it('shows the submitted memo next to an unresolved count without assuming a number or asking for the known count', () => {
+  const memo = '출발과 도착 모두 제가 1명 돕습니다.';
+  const item = '출발지 고객 측 운반 도움 인원';
+  const data = { ...trip, requestNote: memo };
+  const group = followUpChecklist(data, []).groups.find((row) => row.title.includes('메모와 대조'));
+  expect(group?.items).toEqual([item]);
+  expect(group?.notes).toEqual([['요청', memo]]);
+  expect(followUpChecklist(data, [item]).groups.at(-1)).toMatchObject({
+    checked: true,
+    items: [item],
+    notes: [['요청', memo]],
+  });
+  expect(followUpChecklist({ ...trip, requestNote: '오후 5시 이후 전화' }, []).otherNotes).toContainEqual([
+    '요청',
+    '오후 5시 이후 전화',
+  ]);
+  expect(data.helpers0).toBe(helpAvailable);
+});
+
+it('skips known and single-option inventory; only requests the missing part of partial answers', () => {
+  const check = (name: string, detail = {}) => missingSpecification({ name, count: 1, ...detail });
+  expect(check('강아지집')).toBeUndefined();
+  expect(check('기타', { description: '분리한 책꽂이' })).toBeUndefined();
+  expect(check('침대', { description: '일반침대(퀸)' })).toBeUndefined();
+  expect(check('책상', { sizeOnly: '120cm' })).toBe('책상 종류 (120cm)');
+  expect(check('침대', { description: '수납형침대', sizeUnspecified: true })).toBe('수납형침대 규격');
+  const data = {
+    ...trip,
+    inventory: [{ name: '침대', count: 1, description: '수납형침대', sizeUnspecified: true }],
+  };
+  const old = '작성한 짐 목록과 메모에서 빠진 규격·작업';
+  expect(followUpChecklist(data, [old]).groups.find((row) => row.checked)?.items).toContain(old);
+  expect(followUpChecklist(data, [old]).groups.flatMap((row) => row.items)).not.toContain('수납형침대 규격');
+});
+
+it.each(['11~20평', truck])(
+  'removes only the resolved kind from customer and staff checks for %s',
+  (size) => {
+    const partial = { name: '세탁기', count: 2, sizeOnly: '8kg' };
+    const original = {
+      ...trip,
+      size,
+      type: size === truck ? trip.type : '포장이사',
+      inventory: [partial, { name: '책상', count: 1, sizeOnly: '120cm' }],
+    };
+    const handoff = { call: true, pictures: [], attach: false, time: '2030-01-01T12:00:00Z' };
+    const snapshot = prepareIntake(original, handoff).payload;
+    const pending = '세탁기 종류 (8kg)';
+    const staffTasks = (draft) => followUpChecklist(draft, []).groups.flatMap((group) => group.items);
+    expect(followUpSummary(original).targets.get(pending)).toBe('item0');
+    expect(staffTasks(snapshot)).toContain(pending);
+    const revised = structuredClone(original);
+    itemCatalog.choose(revised.inventory[0], '드럼세탁기(8kg)');
+    const { payload } = prepareIntake(revised, handoff);
+    expect(snapshot.inventory[0]).toMatchObject(partial);
+    expect(payload.inventory[0]).toMatchObject({ name: '세탁기', count: 2, description: '드럼세탁기(8kg)' });
+    expect(dialConditions(revised).inventory).toEqual(payload.inventory);
+    expect(payload.inventory[0]).not.toHaveProperty('sizeOnly');
+    for (const checks of [followUpSummary(revised).preparation, staffTasks(payload)]) {
+      expect(checks).toContain('책상 종류 (120cm)');
+      expect(checks.join(' ')).not.toMatch(/세탁기 (종류|규격)/);
+    }
+  },
+);

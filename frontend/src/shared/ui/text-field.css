@@ -1,0 +1,25 @@
+/* All text-entry surfaces share these states; feature rules still own size and layout. */
+:where(input:not([type]), input:is([type="text"], [type="tel"], [type="email"], [type="number"], [type="search"], [type="password"], [type="url"]), textarea) {
+  --input-line: var(--field-line);
+  --input-ring: transparent;
+  border: 1px solid var(--input-line);
+  box-shadow: none;
+  outline: 2px solid var(--input-ring);
+  outline-offset: 1px;
+  &.text-entry {
+    padding-inline: var(--space-3);
+    border-radius: var(--control-radius);
+  }
+  &.item-count:not(:focus) { --input-line: transparent; }
+  &:focus:enabled {
+    --input-line: var(--field-focus);
+    --input-ring: var(--field-focus-ring);
+  }
+  &:is([aria-invalid="true"], :user-invalid):enabled {
+    --input-line: var(--field-error);
+    &:focus { --input-ring: var(--field-error-ring); }
+  }
+  @media (forced-colors: active) {
+    &:focus:enabled { --input-ring: Highlight; }
+  }
+}

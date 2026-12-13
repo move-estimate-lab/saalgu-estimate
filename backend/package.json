@@ -1,0 +1,32 @@
+{
+  "name": "@move-estimate-lab/quote-domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./quote/index.mjs",
+    "./intake": {
+      "types": "./quote/intake.d.mts",
+      "import": "./quote/intake.mjs",
+      "require": "./quote/intake.mjs"
+    },
+    "./selection": {
+      "types": "./quote/selection.d.mts",
+      "import": "./quote/selection.mjs",
+      "require": "./quote/selection.mjs"
+    },
+    "./estimate-record": {
+      "types": "./quote/estimate-record.d.mts",
+      "import": "./quote/estimate-record.mjs",
+      "require": "./quote/estimate-record.mjs"
+    }
+  },
+  "files": [
+    "quote",
+    "!quote/booking.mjs",
+    "!quote/validate.mjs"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  }
+}

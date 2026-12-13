@@ -1,0 +1,2616 @@
+{
+  "가전": {
+    "건조기": [
+      {
+        "name": "건조기(4kg)"
+      },
+      {
+        "name": "건조기(20kg)"
+      },
+      {
+        "name": "건조기(27kg)"
+      },
+      {
+        "name": "건조기(26kg)"
+      },
+      {
+        "name": "건조기(25kg)"
+      },
+      {
+        "name": "건조기(24kg)"
+      },
+      {
+        "name": "건조기(23kg)"
+      },
+      {
+        "name": "건조기(22kg)"
+      },
+      {
+        "name": "건조기(21kg)"
+      },
+      {
+        "name": "건조기(19kg)"
+      },
+      {
+        "name": "건조기(18kg)"
+      },
+      {
+        "name": "건조기(17kg)"
+      },
+      {
+        "name": "건조기(16kg)"
+      },
+      {
+        "name": "건조기(15kg)"
+      },
+      {
+        "name": "건조기(14kg)"
+      },
+      {
+        "name": "건조기(13kg)"
+      },
+      {
+        "name": "건조기(12kg)"
+      },
+      {
+        "name": "건조기(11kg)"
+      },
+      {
+        "name": "건조기(5kg)"
+      },
+      {
+        "name": "건조기(6kg)"
+      },
+      {
+        "name": "건조기(7kg)"
+      },
+      {
+        "name": "건조기(8kg)"
+      },
+      {
+        "name": "건조기(10kg)"
+      },
+      {
+        "name": "건조기(9kg)"
+      },
+      {
+        "name": "건조기(3kg)"
+      }
+    ],
+    "냉장고": [
+      {
+        "name": "와인냉장고"
+      },
+      {
+        "name": "소형냉장고"
+      },
+      {
+        "name": "단문냉동고"
+      },
+      {
+        "name": "업소용냉장고"
+      },
+      {
+        "name": "얼음정수기냉장고(2도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "양문형냉장고(2도어디스플레이)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "정수기냉장고(2도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "얼음정수기냉장고(3도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "정수기냉장고(3도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "얼음정수기냉장고(4도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "정수기냉장고(4도어)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "양문형냉장고(4도어)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "양문형냉장고(3도어)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "양문형냉장고(2도어)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "양문형냉장고(4도어디스플레이)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "김치냉장고(뚜껑형)"
+      },
+      {
+        "name": "김치냉장고(스탠드형)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반형냉장고"
+      }
+    ],
+    "세탁기": [
+      {
+        "name": "통돌이세탁기(12kg)"
+      },
+      {
+        "name": "통돌이세탁기(27kg)"
+      },
+      {
+        "name": "워시타워",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "직렬형세탁기건조기",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "콤보세탁기(20kg)"
+      },
+      {
+        "name": "통돌이세탁기(26kg)"
+      },
+      {
+        "name": "통돌이세탁기(25kg)"
+      },
+      {
+        "name": "통돌이세탁기(24kg)"
+      },
+      {
+        "name": "통돌이세탁기(23kg)"
+      },
+      {
+        "name": "통돌이세탁기(22kg)"
+      },
+      {
+        "name": "통돌이세탁기(21kg)"
+      },
+      {
+        "name": "통돌이세탁기(20kg)"
+      },
+      {
+        "name": "통돌이세탁기(18kg)"
+      },
+      {
+        "name": "통돌이세탁기(17kg)"
+      },
+      {
+        "name": "통돌이세탁기(16kg)"
+      },
+      {
+        "name": "통돌이세탁기(14kg)"
+      },
+      {
+        "name": "통돌이세탁기(19kg)"
+      },
+      {
+        "name": "통돌이세탁기(15kg)"
+      },
+      {
+        "name": "통돌이세탁기(13kg)"
+      },
+      {
+        "name": "통돌이세탁기(11kg)"
+      },
+      {
+        "name": "통돌이세탁기(7kg)"
+      },
+      {
+        "name": "통돌이세탁기(8kg)"
+      },
+      {
+        "name": "통돌이세탁기(9kg)"
+      },
+      {
+        "name": "드럼세탁기(27kg)"
+      },
+      {
+        "name": "드럼세탁기(26kg)"
+      },
+      {
+        "name": "드럼세탁기(24kg)"
+      },
+      {
+        "name": "드럼세탁기(23kg)"
+      },
+      {
+        "name": "드럼세탁기(22kg)"
+      },
+      {
+        "name": "드럼세탁기(21kg)"
+      },
+      {
+        "name": "드럼세탁기(20kg)"
+      },
+      {
+        "name": "드럼세탁기(19kg)"
+      },
+      {
+        "name": "드럼세탁기(18kg)"
+      },
+      {
+        "name": "통돌이세탁기(10kg)"
+      },
+      {
+        "name": "드럼세탁기(25kg)"
+      },
+      {
+        "name": "드럼세탁기(17kg)"
+      },
+      {
+        "name": "드럼세탁기(16kg)"
+      },
+      {
+        "name": "드럼세탁기(15kg)"
+      },
+      {
+        "name": "드럼세탁기(14kg)"
+      },
+      {
+        "name": "드럼세탁기(13kg)"
+      },
+      {
+        "name": "드럼세탁기(12kg)"
+      },
+      {
+        "name": "드럼세탁기(11kg)"
+      },
+      {
+        "name": "드럼세탁기(7kg)"
+      },
+      {
+        "name": "드럼세탁기(8kg)"
+      },
+      {
+        "name": "드럼세탁기(9kg)"
+      },
+      {
+        "name": "드럼세탁기(10kg)"
+      }
+    ],
+    "밥솥": [
+      {
+        "name": "밥솥"
+      }
+    ],
+    "에어컨": [
+      {
+        "name": "스탠드에어컨",
+        "canDisassemble": true
+      },
+      {
+        "name": "이동식에어컨"
+      },
+      {
+        "name": "시스템에어컨"
+      },
+      {
+        "name": "2in1에어컨",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "벽걸이에어컨",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "창문형에어컨",
+        "canDisassemble": true
+      }
+    ],
+    "오븐": [
+      {
+        "name": "오븐"
+      }
+    ],
+    "전축": [
+      {
+        "name": "전축"
+      }
+    ],
+    "인덕션": [
+      {
+        "name": "인덕션",
+        "canDisassemble": true
+      }
+    ],
+    "컴퓨터": [
+      {
+        "name": "컴퓨터"
+      }
+    ],
+    "커피머신": [
+      {
+        "name": "커피머신"
+      }
+    ],
+    "서큘레이터": [
+      {
+        "name": "서큘레이터"
+      }
+    ],
+    "식기세척기": [
+      {
+        "name": "식기세척기(4~6인)"
+      },
+      {
+        "name": "식기세척기(4인이하)"
+      },
+      {
+        "name": "식기세척기(8인이상)"
+      }
+    ],
+    "전자레인지": [
+      {
+        "name": "전자레인지"
+      }
+    ],
+    "가스레인지": [
+      {
+        "name": "가스레인지"
+      }
+    ],
+    "청소기": [
+      {
+        "name": "청소기"
+      }
+    ],
+    "젖병소독기": [
+      {
+        "name": "젖병소독기"
+      }
+    ],
+    "반려동물드라이룸": [
+      {
+        "name": "반려동물드라이룸(소형)"
+      }
+    ],
+    "북쉘프스피커": [
+      {
+        "name": "북쉘프스피커(1대)"
+      }
+    ],
+    "미니제빙기": [
+      {
+        "name": "미니제빙기"
+      }
+    ],
+    "발종아리마사지기": [
+      {
+        "name": "발종아리마사지기"
+      }
+    ],
+    "사운드바": [
+      {
+        "name": "사운드바(본체)"
+      }
+    ],
+    "공기청정기": [
+      {
+        "name": "공기청정기(대형)"
+      },
+      {
+        "name": "공기청정기(중형)"
+      },
+      {
+        "name": "공기청정기(소형)"
+      }
+    ],
+    "스탠바이미": [
+      {
+        "name": "스탠바이미"
+      }
+    ],
+    "슈드레서": [
+      {
+        "name": "슈드레서"
+      }
+    ],
+    "파쇄기": [
+      {
+        "name": "파쇄기"
+      }
+    ],
+    "평면모니터": [
+      {
+        "name": "평면모니터(21)"
+      },
+      {
+        "name": "평면모니터(17)"
+      },
+      {
+        "name": "평면모니터(19)"
+      },
+      {
+        "name": "평면모니터(23)"
+      },
+      {
+        "name": "평면모니터(24)"
+      },
+      {
+        "name": "평면모니터(27)"
+      },
+      {
+        "name": "평면모니터(32)"
+      }
+    ],
+    "TV": [
+      {
+        "name": "벽걸이티비(65)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "스탠드티비(85)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "벽걸이티비(85)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "벽걸이티비(80)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "벽걸이티비(40)",
+        "canDisassemble": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "벽걸이티비(45)",
+        "canDisassemble": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "벽걸이티비(75)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "벽걸이티비(70)",
+        "canDisassemble": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "벽걸이티비(60)",
+        "canDisassemble": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "벽걸이티비(50)",
+        "canDisassemble": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "벽걸이티비(55)",
+        "canDisassemble": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "스탠드티비(35)"
+      },
+      {
+        "name": "스탠드티비(80)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "스탠드티비(40)"
+      },
+      {
+        "name": "스탠드티비(45)"
+      },
+      {
+        "name": "스탠드티비(75)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "스탠드티비(70)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "스탠드티비(65)"
+      },
+      {
+        "name": "스탠드티비(60)"
+      },
+      {
+        "name": "스탠드티비(50)"
+      },
+      {
+        "name": "스탠드티비(55)"
+      }
+    ],
+    "세라잼": [
+      {
+        "name": "세라잼"
+      }
+    ],
+    "안마의자": [
+      {
+        "name": "안마의자",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      }
+    ],
+    "태양광패널": [
+      {
+        "name": "태양광패널",
+        "canDisassemble": true
+      }
+    ],
+    "음식물처리기": [
+      {
+        "name": "음식물처리기(대형)"
+      },
+      {
+        "name": "음식물처리기(중형)"
+      },
+      {
+        "name": "음식물처리기(소형)"
+      }
+    ],
+    "스타일러": [
+      {
+        "name": "스타일러(5구)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "스타일러(4구)"
+      },
+      {
+        "name": "스타일러(3구)"
+      }
+    ],
+    "비데": [
+      {
+        "name": "비데",
+        "canDisassemble": true
+      }
+    ],
+    "큐커": [
+      {
+        "name": "큐커"
+      }
+    ],
+    "가습기": [
+      {
+        "name": "가습기"
+      }
+    ],
+    "온열기": [
+      {
+        "name": "온열기"
+      }
+    ],
+    "제습기": [
+      {
+        "name": "제습기"
+      }
+    ],
+    "선풍기": [
+      {
+        "name": "선풍기"
+      }
+    ],
+    "프린터": [
+      {
+        "name": "프린터"
+      }
+    ],
+    "반신욕기": [
+      {
+        "name": "반신욕기"
+      }
+    ],
+    "빔스크린": [
+      {
+        "name": "빔스크린",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "빔프로젝터": [
+      {
+        "name": "빔프로젝터"
+      }
+    ],
+    "복합기": [
+      {
+        "name": "복합기(대형)"
+      },
+      {
+        "name": "복합기(소형)"
+      }
+    ],
+    "미니워시": [
+      {
+        "name": "미니워시"
+      }
+    ],
+    "라디에이터": [
+      {
+        "name": "라디에이터"
+      }
+    ],
+    "로봇청소기": [
+      {
+        "name": "로봇청소기"
+      }
+    ],
+    "에어프라이기": [
+      {
+        "name": "에어프라이기"
+      }
+    ],
+    "스피커": [
+      {
+        "name": "스피커(대형)"
+      }
+    ],
+    "커브드모니터": [
+      {
+        "name": "커브드모니터(17)"
+      },
+      {
+        "name": "커브드모니터(19)"
+      },
+      {
+        "name": "커브드모니터(21)"
+      },
+      {
+        "name": "커브드모니터(23)"
+      },
+      {
+        "name": "커브드모니터(24)"
+      },
+      {
+        "name": "커브드모니터(27)"
+      },
+      {
+        "name": "커브드모니터(32)"
+      }
+    ],
+    "정수기": [
+      {
+        "name": "정수기(스탠드형)",
+        "canDisassemble": true
+      },
+      {
+        "name": "정수기(데스크형)",
+        "canDisassemble": true
+      }
+    ],
+    "재봉틀": [
+      {
+        "name": "재봉틀(대형)"
+      },
+      {
+        "name": "재봉틀(소형)"
+      }
+    ],
+    "소형가전": [
+      {
+        "name": "소형가전"
+      }
+    ]
+  },
+  "가구": {
+    "서랍장·수납장": [
+      {
+        "name": "철제서랍장(5단)"
+      },
+      {
+        "name": "유리진열장(600)"
+      },
+      {
+        "name": "전신거울수납장(독립형)"
+      },
+      {
+        "name": "이동식수납장(5단)"
+      },
+      {
+        "name": "전자레인지장"
+      },
+      {
+        "name": "수납장(4칸)"
+      },
+      {
+        "name": "트롤리(3단)"
+      },
+      {
+        "name": "원목서랍장(5단)"
+      },
+      {
+        "name": "수납장(1칸)"
+      },
+      {
+        "name": "가로형수납장(5칸)"
+      },
+      {
+        "name": "원목서랍장(3단)"
+      },
+      {
+        "name": "자개장(소형)"
+      },
+      {
+        "name": "트롤리(2단)"
+      },
+      {
+        "name": "트롤리(4단)"
+      },
+      {
+        "name": "트롤리(5단)"
+      },
+      {
+        "name": "플라스틱서랍장(4단)"
+      },
+      {
+        "name": "플라스틱서랍장(5단)"
+      },
+      {
+        "name": "플라스틱서랍장(2단)"
+      },
+      {
+        "name": "플라스틱서랍장(6단)"
+      },
+      {
+        "name": "욕실장"
+      },
+      {
+        "name": "자개장(보석함)"
+      },
+      {
+        "name": "신발장(대형)"
+      },
+      {
+        "name": "신발장(소형)"
+      },
+      {
+        "name": "가로형수납장(2칸)"
+      },
+      {
+        "name": "이동식수납장(2단)"
+      },
+      {
+        "name": "수납장(2칸)"
+      },
+      {
+        "name": "가로형수납장(3칸)"
+      },
+      {
+        "name": "이동식수납장(3단)"
+      },
+      {
+        "name": "수납장(3칸)"
+      },
+      {
+        "name": "샘키즈수납장(3x3칸)"
+      },
+      {
+        "name": "가로형수납장(4칸)"
+      },
+      {
+        "name": "이동식수납장(4단)"
+      },
+      {
+        "name": "샘키즈수납장(4x4칸)"
+      },
+      {
+        "name": "수납장(5칸)"
+      },
+      {
+        "name": "가로형수납장(6칸)"
+      },
+      {
+        "name": "이동식수납장(6단)"
+      },
+      {
+        "name": "수납장(6칸)"
+      },
+      {
+        "name": "철제서랍장(2단)"
+      },
+      {
+        "name": "철제서랍장(3단)"
+      },
+      {
+        "name": "철제서랍장(6단)"
+      },
+      {
+        "name": "유리진열장(800)"
+      },
+      {
+        "name": "장식장(800)"
+      },
+      {
+        "name": "철제서랍장(4단)"
+      },
+      {
+        "name": "플라스틱서랍장(3단)"
+      },
+      {
+        "name": "장식장(600)"
+      },
+      {
+        "name": "원목서랍장(2단)"
+      },
+      {
+        "name": "원목서랍장(4단)"
+      },
+      {
+        "name": "유리진열장(400)"
+      },
+      {
+        "name": "장식장(400)"
+      },
+      {
+        "name": "원목서랍장(6단)"
+      }
+    ],
+    "침대": [
+      {
+        "name": "2층침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "침대프레임(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "돌침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "폴딩침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "폴딩침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "폴딩침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "폴딩침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "침대프레임(퀸)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "폴딩침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "아기침대",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "리클라이너침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "리클라이너침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "리클라이너침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "리클라이너침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "침대프레임(캘리포니아킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "패밀리침대(슈퍼싱글+퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "침대프레임(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "침대프레임(더블)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "리클라이너침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "침대프레임(싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "침대프레임(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "패밀리침대(퀸+퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "전동침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "모션베드(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "전동침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "모션베드(더블)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "전동침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "전동침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "모션베드(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "전동침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "전동침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "폴딩침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "흙침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "돌침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "흙침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "돌침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "흙침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "흙침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "돌침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "돌침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "흙침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "흙침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "2층침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "2층침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "모션베드(싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "일반침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "리클라이너침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "수납형침대(캘리포니아킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "모션베드(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "수납형침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "일반침대(캘리포니아킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반침대(라지킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "돌침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "수납형침대(킹)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "수납형침대(싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "수납형침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "모션베드(퀸)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "수납형침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반침대(더블)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "수납형침대(슈퍼싱글)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "일반침대(퀸)",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "식탁": [
+      {
+        "name": "원형테이블",
+        "canDisassemble": true
+      },
+      {
+        "name": "접이식테이블"
+      },
+      {
+        "name": "대리석식탁(2인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "라미네이트식탁(6인)"
+      },
+      {
+        "name": "탁자"
+      },
+      {
+        "name": "소파테이블"
+      },
+      {
+        "name": "라미네이트식탁(2인)"
+      },
+      {
+        "name": "강화유리식탁(2인)"
+      },
+      {
+        "name": "세라믹식탁(2인)"
+      },
+      {
+        "name": "금속식탁(2인)"
+      },
+      {
+        "name": "아일랜드식탁(2인)"
+      },
+      {
+        "name": "라미네이트식탁(4인)"
+      },
+      {
+        "name": "강화유리식탁(4인)"
+      },
+      {
+        "name": "아일랜드식탁(4인)"
+      },
+      {
+        "name": "세라믹식탁(4인)"
+      },
+      {
+        "name": "금속식탁(4인)"
+      },
+      {
+        "name": "강화유리식탁(6인)"
+      },
+      {
+        "name": "아일랜드식탁(6인)"
+      },
+      {
+        "name": "대리석식탁(6인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "세라믹식탁(6인)"
+      },
+      {
+        "name": "대리석식탁(4인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "금속식탁(6인)"
+      },
+      {
+        "name": "라미네이트식탁(8인)"
+      },
+      {
+        "name": "강화유리식탁(8인)"
+      },
+      {
+        "name": "아일랜드식탁(8인)"
+      },
+      {
+        "name": "대리석식탁(8인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "세라믹식탁(8인)"
+      },
+      {
+        "name": "금속식탁(8인)"
+      },
+      {
+        "name": "원목식탁(2인)"
+      },
+      {
+        "name": "원목식탁(6인)"
+      },
+      {
+        "name": "원목식탁(8인)"
+      },
+      {
+        "name": "원목식탁(4인)"
+      }
+    ],
+    "캣휠": [
+      {
+        "name": "캣휠",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "매트리스": [
+      {
+        "name": "매트리스(슈퍼싱글)"
+      },
+      {
+        "name": "매트리스(킹)"
+      },
+      {
+        "name": "매트리스(캘리포니아킹)"
+      },
+      {
+        "name": "매트리스(라지킹)"
+      },
+      {
+        "name": "매트리스(싱글)"
+      },
+      {
+        "name": "매트리스(더블)"
+      },
+      {
+        "name": "매트리스(퀸)"
+      }
+    ],
+    "의자": [
+      {
+        "name": "벤치형의자"
+      },
+      {
+        "name": "스툴"
+      },
+      {
+        "name": "바의자"
+      },
+      {
+        "name": "사무용의자"
+      },
+      {
+        "name": "덱체어"
+      },
+      {
+        "name": "암체어"
+      },
+      {
+        "name": "안락의자"
+      },
+      {
+        "name": "중역의자"
+      },
+      {
+        "name": "사이드체어"
+      },
+      {
+        "name": "접이식의자"
+      },
+      {
+        "name": "일반의자"
+      },
+      {
+        "name": "리클라이너의자"
+      },
+      {
+        "name": "게이밍의자"
+      }
+    ],
+    "북타워": [
+      {
+        "name": "북타워"
+      }
+    ],
+    "행거": [
+      {
+        "name": "서랍형행거",
+        "canDisassemble": true,
+        "canInstall": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "시스템행거(ㄷ자)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "이동식행거"
+      },
+      {
+        "name": "시스템행거(한면)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "왕자행거",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "원목옷걸이"
+      },
+      {
+        "name": "접이식행거"
+      },
+      {
+        "name": "조립식행거",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "시스템행거(ㄱ자)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      }
+    ],
+    "아크릴사육장": [
+      {
+        "name": "아크릴사육장(대형)"
+      }
+    ],
+    "기저귀갈이대": [
+      {
+        "name": "기저귀갈이대(프레임형)"
+      }
+    ],
+    "방묘문": [
+      {
+        "name": "방묘문(180cm)"
+      }
+    ],
+    "소파": [
+      {
+        "name": "리클라이너소파(1인)",
+        "requiresPacking": true
+      },
+      {
+        "name": "소파(5인)"
+      },
+      {
+        "name": "카우치(2인)"
+      },
+      {
+        "name": "리클라이너소파(4인)",
+        "requiresSeparateQuote": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "리클라이너소파(6인)",
+        "requiresSeparateQuote": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "소파베드(1인)"
+      },
+      {
+        "name": "소파베드(3인)"
+      },
+      {
+        "name": "소파(3인)"
+      },
+      {
+        "name": "소파(2인)"
+      },
+      {
+        "name": "소파베드(4인)"
+      },
+      {
+        "name": "소파(4인)"
+      },
+      {
+        "name": "돌소파(3인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "소파(1인)"
+      },
+      {
+        "name": "리클라이너소파(3인)",
+        "requiresSeparateQuote": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "리클라이너소파(2인)",
+        "requiresPacking": true
+      },
+      {
+        "name": "돌소파(2인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "돌소파(4인)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "리클라이너소파(5인)",
+        "requiresSeparateQuote": true,
+        "requiresPacking": true
+      },
+      {
+        "name": "소파베드(2인)"
+      },
+      {
+        "name": "소파(6인)"
+      }
+    ],
+    "캣폴": [
+      {
+        "name": "캣폴(천장고정형)",
+        "canDisassemble": true
+      }
+    ],
+    "옷장": [
+      {
+        "name": "붙박이장(3문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(3문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "붙박이장(10문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(10문)"
+      },
+      {
+        "name": "옷장(분해x)(1문)"
+      },
+      {
+        "name": "시스템장(한면)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(3문)"
+      },
+      {
+        "name": "슬라이드옷장(1m)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "슬라이드옷장(2m)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "슬라이드옷장(3m)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(2문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "시스템장(ㄱ자)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "시스템장(ㄷ자)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(10문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "붙박이장(9문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(9문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(9문)"
+      },
+      {
+        "name": "붙박이장(1문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(1문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "붙박이장(2문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "붙박이장(8문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(8문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(8문)"
+      },
+      {
+        "name": "붙박이장(7문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(7문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(7문)"
+      },
+      {
+        "name": "붙박이장(6문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(6문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(6문)"
+      },
+      {
+        "name": "붙박이장(5문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(5문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(4문)"
+      },
+      {
+        "name": "옷장(분해x)(5문)"
+      },
+      {
+        "name": "붙박이장(4문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "분해장(4문)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      },
+      {
+        "name": "옷장(분해x)(2문)"
+      }
+    ],
+    "책장": [
+      {
+        "name": "철제선반(5단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "철제선반(4단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "책꽂이(소형)"
+      },
+      {
+        "name": "책꽂이(4칸*4칸)"
+      },
+      {
+        "name": "책장(3단)"
+      },
+      {
+        "name": "책장(4단)"
+      },
+      {
+        "name": "책장(5단)"
+      },
+      {
+        "name": "원목선반(2단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "철제선반(2단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "원목선반(3단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "원목선반(4단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "원목선반(5단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "철제선반(3단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "원목선반(6단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "철제선반(6단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "스피드랙(6단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "스피드랙(5단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "스피드랙(2단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "스피드랙(3단)",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "스피드랙(4단)",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "전신거울": [
+      {
+        "name": "전신거울(700)"
+      },
+      {
+        "name": "전신거울(300)"
+      },
+      {
+        "name": "전신거울(900)",
+        "requiresSeparateQuote": true
+      },
+      {
+        "name": "전신거울(500)"
+      }
+    ],
+    "고양이화장실": [
+      {
+        "name": "고양이화장실(오픈형)"
+      }
+    ],
+    "책상": [
+      {
+        "name": "책상(1200)",
+        "canDisassemble": true
+      },
+      {
+        "name": "독서실책상",
+        "canDisassemble": true,
+        "canInstall": true
+      },
+      {
+        "name": "모션데스크"
+      },
+      {
+        "name": "모션데스크(1000)"
+      },
+      {
+        "name": "책상(1000)",
+        "canDisassemble": true
+      },
+      {
+        "name": "모션데스크(1200)"
+      },
+      {
+        "name": "모션데스크(1400)"
+      },
+      {
+        "name": "책상(1400)",
+        "canDisassemble": true
+      },
+      {
+        "name": "모션데스크(1600)"
+      },
+      {
+        "name": "책상(1600)",
+        "canDisassemble": true
+      },
+      {
+        "name": "모션데스크(1800)"
+      },
+      {
+        "name": "책상(1800)",
+        "canDisassemble": true
+      },
+      {
+        "name": "모션데스크(2000)"
+      },
+      {
+        "name": "책상(2000)",
+        "canDisassemble": true
+      }
+    ],
+    "협탁": [
+      {
+        "name": "협탁"
+      }
+    ],
+    "이젤": [
+      {
+        "name": "이젤"
+      }
+    ],
+    "거실장": [
+      {
+        "name": "거실장(600)"
+      },
+      {
+        "name": "거실장(2000)"
+      },
+      {
+        "name": "거실장(1500)"
+      },
+      {
+        "name": "거실장(1000)"
+      }
+    ],
+    "화장대": [
+      {
+        "name": "수납형화장대"
+      },
+      {
+        "name": "거울형화장대"
+      },
+      {
+        "name": "일반화장대"
+      }
+    ],
+    "캣타워": [
+      {
+        "name": "캣타워",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "강아지집": [
+      {
+        "name": "강아지집"
+      }
+    ]
+  },
+  "박스류": {
+    "옷봉투": [
+      {
+        "name": "옷봉투(포장됨)"
+      }
+    ],
+    "아이스박스": [
+      {
+        "name": "아이스박스(포장됨)"
+      },
+      {
+        "name": "아이스박스(필요)",
+        "requiresSeparateQuote": true,
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      }
+    ],
+    "상자": [
+      {
+        "name": "박스(포장됨)"
+      },
+      {
+        "name": "박스(필요)",
+        "requiresPacking": true,
+        "disallowGeneralMove": true
+      }
+    ]
+  },
+  "기타": {
+    "러그": [
+      {
+        "name": "러그"
+      }
+    ],
+    "칠판": [
+      {
+        "name": "칠판"
+      }
+    ],
+    "화분": [
+      {
+        "name": "화분"
+      }
+    ],
+    "골프백": [
+      {
+        "name": "골프백"
+      }
+    ],
+    "항아리": [
+      {
+        "name": "항아리"
+      }
+    ],
+    "대형액자": [
+      {
+        "name": "대형액자"
+      }
+    ],
+    "일반접이식킥보드": [
+      {
+        "name": "일반접이식킥보드"
+      }
+    ],
+    "접이식아기바운서": [
+      {
+        "name": "접이식아기바운서"
+      }
+    ],
+    "빨래바구니": [
+      {
+        "name": "빨래바구니(낮은오픈형)"
+      }
+    ],
+    "쓰레기통": [
+      {
+        "name": "쓰레기통"
+      }
+    ],
+    "빨래건조대": [
+      {
+        "name": "빨래건조대"
+      }
+    ],
+    "피아노": [
+      {
+        "name": "전자피아노"
+      },
+      {
+        "name": "업라이트피아노"
+      }
+    ],
+    "분리수거함": [
+      {
+        "name": "분리수거함(3단스탠드)"
+      }
+    ],
+    "접이식유아세발자전거": [
+      {
+        "name": "접이식유아세발자전거"
+      }
+    ],
+    "여행가방": [
+      {
+        "name": "여행가방"
+      }
+    ],
+    "캐리어": [
+      {
+        "name": "캐리어"
+      }
+    ],
+    "온수매트": [
+      {
+        "name": "온수매트(싱글)"
+      }
+    ],
+    "요가매트": [
+      {
+        "name": "요가매트"
+      }
+    ],
+    "가방": [
+      {
+        "name": "가방"
+      }
+    ],
+    "보행기": [
+      {
+        "name": "보행기(유아용)"
+      }
+    ],
+    "해먹": [
+      {
+        "name": "해먹"
+      }
+    ],
+    "휠체어": [
+      {
+        "name": "휠체어"
+      },
+      {
+        "name": "휠체어(전동)"
+      }
+    ],
+    "깔판": [
+      {
+        "name": "깔판"
+      }
+    ],
+    "꽃병": [
+      {
+        "name": "꽃병"
+      }
+    ],
+    "스키": [
+      {
+        "name": "스키"
+      }
+    ],
+    "조명": [
+      {
+        "name": "조명"
+      }
+    ],
+    "텐트": [
+      {
+        "name": "텐트"
+      }
+    ],
+    "토퍼": [
+      {
+        "name": "토퍼"
+      }
+    ],
+    "도자기": [
+      {
+        "name": "도자기"
+      }
+    ],
+    "마네킹": [
+      {
+        "name": "마네킹"
+      }
+    ],
+    "무드등": [
+      {
+        "name": "무드등"
+      }
+    ],
+    "유모차": [
+      {
+        "name": "유모차"
+      }
+    ],
+    "입간판": [
+      {
+        "name": "입간판"
+      }
+    ],
+    "장독대": [
+      {
+        "name": "장독대"
+      }
+    ],
+    "장식품": [
+      {
+        "name": "장식품"
+      }
+    ],
+    "카페트": [
+      {
+        "name": "카페트"
+      }
+    ],
+    "다리미판": [
+      {
+        "name": "다리미판"
+      }
+    ],
+    "스케이트": [
+      {
+        "name": "스케이트"
+      }
+    ],
+    "전기판넬": [
+      {
+        "name": "전기판넬"
+      }
+    ],
+    "전자칠판": [
+      {
+        "name": "전자칠판"
+      }
+    ],
+    "스노우보드": [
+      {
+        "name": "스노우보드"
+      }
+    ],
+    "접이식토퍼": [
+      {
+        "name": "접이식토퍼"
+      }
+    ],
+    "사무실캐비넷": [
+      {
+        "name": "사무실캐비넷"
+      }
+    ],
+    "리빙박스": [
+      {
+        "name": "리빙박스(포장됨)"
+      }
+    ],
+    "아기틀패드": [
+      {
+        "name": "아기틀패드(1칸)"
+      }
+    ],
+    "쌀포대": [
+      {
+        "name": "쌀포대(10kg)"
+      },
+      {
+        "name": "쌀포대(20kg)"
+      }
+    ],
+    "전기장판": [
+      {
+        "name": "전기장판"
+      }
+    ],
+    "매트리스토퍼": [
+      {
+        "name": "매트리스토퍼"
+      }
+    ],
+    "인형": [
+      {
+        "name": "인형(대형)"
+      }
+    ],
+    "블라인드": [
+      {
+        "name": "블라인드(1m)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      }
+    ],
+    "파티션": [
+      {
+        "name": "파티션(1m)",
+        "canDisassemble": true,
+        "canInstall": true
+      }
+    ],
+    "커튼": [
+      {
+        "name": "커튼(1m)",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      }
+    ],
+    "어항": [
+      {
+        "name": "어항(300)"
+      },
+      {
+        "name": "어항(450)"
+      },
+      {
+        "name": "어항(600)"
+      },
+      {
+        "name": "어항(900)"
+      }
+    ],
+    "소형액자": [
+      {
+        "name": "소형액자(5개)"
+      }
+    ],
+    "캠핑용품": [
+      {
+        "name": "캠핑용품(대형)"
+      },
+      {
+        "name": "캠핑용품(중형)"
+      },
+      {
+        "name": "캠핑용품(소형)"
+      }
+    ],
+    "금고": [
+      {
+        "name": "금고(대형)"
+      },
+      {
+        "name": "금고(중형)"
+      },
+      {
+        "name": "금고(소형)"
+      }
+    ],
+    "캔버스": [
+      {
+        "name": "캔버스(100호)"
+      },
+      {
+        "name": "캔버스(50호)"
+      },
+      {
+        "name": "캔버스(30호)"
+      },
+      {
+        "name": "캔버스(20호)"
+      },
+      {
+        "name": "캔버스(10호)"
+      },
+      {
+        "name": "캔버스(5호)"
+      },
+      {
+        "name": "캔버스(1호)"
+      }
+    ],
+    "첼로": [
+      {
+        "name": "첼로"
+      }
+    ],
+    "플룻": [
+      {
+        "name": "플룻"
+      }
+    ],
+    "바이올린": [
+      {
+        "name": "바이올린"
+      }
+    ],
+    "양주": [
+      {
+        "name": "양주(5병)"
+      }
+    ],
+    "와인": [
+      {
+        "name": "와인(5병)"
+      }
+    ],
+    "음료": [
+      {
+        "name": "음료(5병)"
+      }
+    ],
+    "오토바이": [
+      {
+        "name": "오토바이(1000cc)"
+      },
+      {
+        "name": "오토바이(400~1000cc)"
+      },
+      {
+        "name": "오토바이(400cc)"
+      }
+    ],
+    "기타": [
+      {
+        "name": "기타"
+      }
+    ],
+    "전기자전거": [
+      {
+        "name": "전기자전거"
+      }
+    ],
+    "자전거": [
+      {
+        "name": "자전거"
+      }
+    ]
+  },
+  "운동기구": {
+    "로잉머신": [
+      {
+        "name": "로잉머신"
+      }
+    ],
+    "무게조절덤벨": [
+      {
+        "name": "무게조절덤벨(24kg)"
+      },
+      {
+        "name": "무게조절덤벨(40kg)"
+      }
+    ],
+    "워킹패드": [
+      {
+        "name": "워킹패드(손잡이없는접이식)"
+      }
+    ],
+    "폼롤러": [
+      {
+        "name": "폼롤러"
+      }
+    ],
+    "헬스랙": [
+      {
+        "name": "헬스랙",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true,
+        "disallowGeneralMove": true
+      }
+    ],
+    "턱걸이기구": [
+      {
+        "name": "턱걸이기구",
+        "canDisassemble": true,
+        "canInstall": true,
+        "requiresSeparateQuote": true
+      }
+    ],
+    "거꾸리": [
+      {
+        "name": "거꾸리"
+      }
+    ],
+    "리포머": [
+      {
+        "name": "리포머"
+      }
+    ],
+    "캐딜락": [
+      {
+        "name": "캐딜락"
+      }
+    ],
+    "캐포머": [
+      {
+        "name": "캐포머"
+      }
+    ],
+    "러닝머신": [
+      {
+        "name": "러닝머신"
+      }
+    ],
+    "스테퍼": [
+      {
+        "name": "스테퍼"
+      }
+    ],
+    "운동원판": [
+      {
+        "name": "운동원판(3개)"
+      }
+    ],
+    "아령": [
+      {
+        "name": "아령(3개)"
+      }
+    ],
+    "실내자전거": [
+      {
+        "name": "실내자전거"
+      }
+    ]
+  },
+  "기계": {
+    "기계": [
+      {
+        "name": "기계(서랍장크기)"
+      }
+    ]
+  }
+}

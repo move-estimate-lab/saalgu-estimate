@@ -1,0 +1,138 @@
+/* Only content scrolls. Keep native touch momentum, keyboard scrolling and
+   draggable thumbs, including when the OS always shows scrollbars. */
+dialog[open]:has(> .panel-body) {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  overscroll-behavior: contain;
+}
+dialog[open] > .panel-head {
+  flex: none;
+  position: relative;
+}
+/* One inset owns both sides of the title row. Keep the divider flush
+   with the sheet edges and leave the full close target available. */
+dialog[open][data-sheet]:has(> .panel-head) {
+  padding-top: 0;
+  padding-inline: var(--panel-gutter);
+}
+dialog[open][data-sheet]:not(.address) > .panel-head,
+.sheet-body {
+  margin-inline: calc(-1 * var(--panel-gutter));
+  padding-inline: var(--panel-gutter);
+}
+dialog[open][data-sheet] > .panel-head,
+#quoteTools[open] > .panel-head {
+  padding-block: var(--head-space, var(--space-3));
+  border-bottom: 1px solid var(--line);
+}
+@media (max-height: 680px) {
+  dialog[open] { --head-space: var(--space-2) }
+}
+[data-short-viewport] dialog[open] { --head-space: 6px }
+.panel-body {
+  /* Keep absolute field labels inside the scrolling content. */
+  position: relative;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 10px;
+}
+/* WebKit can ignore scrollbar-gutter on custom scrollbars. Reserve the
+   native lane on desktop so the first overflow never narrows the form. */
+@media (pointer: fine) {
+  .panel-body { overflow-y: scroll }
+}
+@supports not selector(::-webkit-scrollbar) {
+  :is(html, .panel-body) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+}
+@media (pointer: fine) and (forced-colors: none) {
+  .panel-body::-webkit-scrollbar { width: 9px }
+  .panel-body::-webkit-scrollbar-track { background: transparent }
+  .panel-body::-webkit-scrollbar-thumb {
+    background: var(--thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+  .panel-body::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted);
+  }
+}
+
+dialog:has(> .panel-footer) > .sheet-body {
+  flex: 1 1 auto;
+  padding-bottom: 6px;
+}
+dialog > .panel-footer {
+  flex: none;
+  display: grid;
+  gap: var(--space-1);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+dialog > .panel-footer > button {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+dialog[data-sheet]:has(> .panel-footer) {
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+}
+@media (max-height: 440px) {
+  dialog > .panel-footer { padding-top: 6px; gap: 0 }
+}
+
+
+/* The same action boundary applies to form sheets and tool panels. */
+#quoteTools > .panel-footer {
+  padding: 10px var(--panel-gutter) max(var(--footer-inset, var(--space-3)), env(safe-area-inset-bottom));
+  background: white;
+}
+#quoteTools:has(> .panel-footer) > .panel-body {
+  flex: 1 1 auto;
+  padding-bottom: var(--space-3);
+}
+dialog > .panel-footer > button.go,
+#quoteTools[data-page] > .panel-footer > button.go:not(:disabled) {
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+}
+dialog > .panel-footer > :is(.link, .text-action) {
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  font-size: 15px;
+  text-decoration: none;
+}
+#quoteTools > .panel-footer > .muted {
+  margin: 0;
+  text-align: center;
+  font-size: var(--note-size);
+}
+@media (max-height: 440px) {
+  #quoteTools > .panel-footer { padding-block: 6px max(var(--footer-inset, 6px), env(safe-area-inset-bottom)) }
+}
+
+/* The visible viewport is the upper bound for every bottom sheet. Each
+   view can still fit its content or reserve space for changing results. */
+dialog[open][data-sheet]:has(> .panel-body),
+#quoteTools[open][data-page] {
+  --panel-viewport: calc(100dvh - var(--viewport-inset, 0px) - var(--viewport-top, 0px));
+  --panel-room: calc(var(--panel-viewport) - var(--panel-edge, 12px));
+  top: var(--viewport-top, 0px);
+  max-block-size: min(var(--panel-limit, 90dvh), var(--panel-room));
+  bottom: var(--viewport-inset, 0px);
+}
+/* Keep the dimmer continuous when one sheet replaces another. */
+@keyframes panel-dim-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes panel-dim-out { from { opacity: 1 } to { opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-transition=enter]::backdrop { animation: panel-dim-in 210ms ease-out both }
+  dialog[data-transition=exit]::backdrop { animation: panel-dim-out 150ms ease-in both }
+}

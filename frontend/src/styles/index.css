@@ -1,0 +1,5 @@
+/* Screen rules own layout. Shared field states take precedence regardless of selector specificity. */
+@layer surfaces, control-states;
+@import './surfaces.css' layer(surfaces);
+@import '../shared/ui/text-field.css' layer(control-states);
+@import '../shared/ui/keyboard-focus.css' layer(control-states);

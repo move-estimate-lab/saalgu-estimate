@@ -1,0 +1,4 @@
+/* Reserve a line in the form before validation, including feedback inserted by the native controllers. */
+[data-feedback-slot] {display:block; min-height:1.5em; margin-top:3px; font-size:13px; line-height:1.5}
+.field-issue, .err {color:var(--field-error); font-size:var(--note-size); line-height:1.5}
+[data-feedback-slot] > .field-issue {display:block; margin:0; font-size:inherit; line-height:inherit}
